@@ -8,12 +8,14 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "dev": "set -a; . ./.env; set +a; (PORT=\"$API_PORT\" pnpm --filter api start:dev) & (PORT=\"$WEB_PORT\" pnpm --filter web dev); wait",
-    "build": "pnpm --parallel --filter api --filter web build"
+    "build": "pnpm --parallel --filter api --filter web build",
+    "generate:api-client": "pnpm --filter @cms-prototype/api-client generate"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "lefthook": "^2.3.3",
+    "orval": "^8.54.0",
     "prettier": "^3.10.3"
   }
 }

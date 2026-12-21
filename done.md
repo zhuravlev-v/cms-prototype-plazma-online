@@ -8,3 +8,4 @@
 - Добавлен `helmet` для API: скрыт `X-Powered-By` и включены стандартные security-заголовки.
 - Модуль `auth` разложен по слоям `application`, `presentation`, `domain` и `infrastructure`.
 - Реализованы защищённые эндпоинты заявок `GET /orders`, `GET /orders/:id` и `GET /orders/:id/invoice` на in-memory fixture заявки №853933.
+- Добавлен workspace-пакет `@cms-prototype/api-client` с общими типами и cookie-aware клиентом API, настроена генерация через Orval.

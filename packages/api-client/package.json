@@ -1,0 +1,19 @@
+{
+  "name": "@cms-prototype/api-client",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "orval --config orval.config.ts"
+  },
+  "devDependencies": {
+    "orval": "^8.54.0",
+    "typescript": "^6.0.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/generated.ts",
+      "import": "./src/generated.ts"
+    }
+  }
+}
