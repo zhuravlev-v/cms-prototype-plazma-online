@@ -2,3 +2,20 @@ commit-msg:
   commands:
     commitlint:
       run: npx --no -- commitlint --edit {1}
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: prettier
+      glob: '*.{js,mjs,cjs,ts,tsx,vue,css,scss,json,md,yml,yaml}'
+      run: pnpm exec prettier --check {staged_files}
+
+    - name: lint web
+      root: web/
+      glob: '*.{js,mjs,cjs,ts,tsx,vue}'
+      run: pnpm exec eslint {staged_files}
+
+    - name: lint api
+      root: api/
+      glob: '*.{js,mjs,cjs,ts,tsx}'
+      run: pnpm exec oxlint --type-aware {staged_files}

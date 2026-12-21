@@ -5,12 +5,15 @@
   "packageManager": "pnpm@10.15.0",
   "scripts": {
     "prepare": "lefthook install",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "dev": "set -a; . ./.env; set +a; (PORT=\"$API_PORT\" pnpm --filter api start:dev) & (PORT=\"$WEB_PORT\" pnpm --filter web dev); wait",
     "build": "pnpm --parallel --filter api --filter web build"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "lefthook": "^2.3.3"
+    "lefthook": "^2.3.3",
+    "prettier": "^3.10.3"
   }
 }
