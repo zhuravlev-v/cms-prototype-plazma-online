@@ -24,7 +24,11 @@ async function bootstrap() {
     }),
   );
 
-  const swaggerConfig = new DocumentBuilder().setTitle('CMS Prototype API').setVersion('1.0').build();
+  const swaggerConfig = new DocumentBuilder()
+    .setTitle('CMS Prototype API')
+    .setVersion('1.0')
+    .addCookieAuth('session')
+    .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('docs', app, document);
   app.getHttpAdapter().get('/docs-json', (_request, response) => response.json(document));
