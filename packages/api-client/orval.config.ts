@@ -1,8 +1,8 @@
-import { defineConfig } from 'orval';
+import { defineConfig } from 'orval'
 
 export default defineConfig({
   cms: {
-    input: 'http://localhost:3001/docs-json',
+    input: `${process.env.API_BASE_URL}/docs-json`,
     output: {
       target: './src/generated.ts',
       client: 'fetch',
@@ -16,4 +16,4 @@ export default defineConfig({
       },
     },
   },
-});
+})
