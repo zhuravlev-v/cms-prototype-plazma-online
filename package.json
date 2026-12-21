@@ -1,0 +1,9 @@
+{
+  "name": "cms-prototype",
+  "private": true,
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "dev": "set -a; . ./.env; set +a; (PORT=\"$API_PORT\" pnpm --filter api start:dev) & (PORT=\"$WEB_PORT\" pnpm --filter web dev); wait",
+    "build": "pnpm --parallel --filter api --filter web build"
+  }
+}
