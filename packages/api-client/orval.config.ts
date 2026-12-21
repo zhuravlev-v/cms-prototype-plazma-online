@@ -1,4 +1,4 @@
-import { defineConfig } from 'orval'
+import { defineConfig } from 'orval';
 
 export default defineConfig({
   cms: {
@@ -16,4 +16,4 @@ export default defineConfig({
       },
     },
   },
-})
+});

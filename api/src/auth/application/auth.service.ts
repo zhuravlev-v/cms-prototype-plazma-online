@@ -1,4 +1,9 @@
-import { ConflictException, Injectable, Logger, UnauthorizedException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  Logger,
+  UnauthorizedException
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
@@ -16,7 +21,7 @@ export class AuthService {
   constructor(
     private readonly usersRepository: UsersRepository,
     private readonly sessionsRepository: SessionsRepository,
-    private readonly configService: ConfigService,
+    private readonly configService: ConfigService
   ) {}
 
   async register(dto: RegisterDto): Promise<string> {
@@ -33,20 +38,33 @@ export class AuthService {
       kpp: dto.kpp,
       ...(dto.address ? { address: dto.address } : {}),
       passwordHash: hash,
-      passwordSalt: salt,
+      passwordSalt: salt
     });
-    this.logger.log(JSON.stringify({ event: 'auth.register.success', userId: user.id }));
+    this.logger.log(
+      JSON.stringify({ event: 'auth.register.success', userId: user.id })
+    );
     return this.createSession(user.id);
   }
 
   async login(emailInput: string, password: string): Promise<string> {
-    const user = this.usersRepository.findByEmail(this.normalizeEmail(emailInput));
-    if (!user || !(await this.verifyPassword(password, user.passwordHash, user.passwordSalt))) {
+    const user = this.usersRepository.findByEmail(
+      this.normalizeEmail(emailInput)
+    );
+    if (
+      !user ||
+      !(await this.verifyPassword(
+        password,
+        user.passwordHash,
+        user.passwordSalt
+      ))
+    ) {
       this.logger.warn(JSON.stringify({ event: 'auth.login.failure' }));
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    this.logger.log(JSON.stringify({ event: 'auth.login.success', userId: user.id }));
+    this.logger.log(
+      JSON.stringify({ event: 'auth.login.success', userId: user.id })
+    );
     return this.createSession(user.id);
   }
 
@@ -75,25 +93,39 @@ export class AuthService {
     const token = randomBytes(32).toString('hex');
     this.sessionsRepository.save(token, {
       userId,
-      expiresAt: Date.now() + this.configService.getOrThrow<number>('SESSION_TTL_MS'),
+      expiresAt:
+        Date.now() + this.configService.getOrThrow<number>('SESSION_TTL_MS')
     });
     return token;
   }
 
-  private async hashPassword(password: string): Promise<{ hash: string; salt: string }> {
+  private async hashPassword(
+    password: string
+  ): Promise<{ hash: string; salt: string }> {
     const salt = randomBytes(16).toString('hex');
     const derivedKey = (await scryptAsync(password, salt, 64)) as Buffer;
     return { hash: derivedKey.toString('hex'), salt };
   }
 
-  private async verifyPassword(password: string, hash: string, salt: string): Promise<boolean> {
+  private async verifyPassword(
+    password: string,
+    hash: string,
+    salt: string
+  ): Promise<boolean> {
     const derivedKey = (await scryptAsync(password, salt, 64)) as Buffer;
     const storedKey = Buffer.from(hash, 'hex');
-    return storedKey.length === derivedKey.length && timingSafeEqual(storedKey, derivedKey);
+    return (
+      storedKey.length === derivedKey.length &&
+      timingSafeEqual(storedKey, derivedKey)
+    );
   }
 
   private toPublicUser(user: StoredUser): User {
-    const { passwordHash: _passwordHash, passwordSalt: _passwordSalt, ...publicUser } = user;
+    const {
+      passwordHash: _passwordHash,
+      passwordSalt: _passwordSalt,
+      ...publicUser
+    } = user;
     return publicUser;
   }
 

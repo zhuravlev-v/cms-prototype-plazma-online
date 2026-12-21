@@ -1,5 +1,5 @@
 export function validateEnvironment(
-  environment: Record<string, unknown>,
+  environment: Record<string, unknown>
 ): Record<string, unknown> {
   const port = Number(environment.API_PORT);
   const sessionTtlMs = Number(environment.API_SESSION_TTL_MS);
@@ -16,6 +16,6 @@ export function validateEnvironment(
     PORT: port,
     SESSION_TTL_MS: sessionTtlMs,
     NODE_ENV: environment.NODE_ENV,
-    WEB_ORIGIN: environment.WEB_ORIGIN,
+    WEB_ORIGIN: environment.WEB_ORIGIN
   };
 }

@@ -7,13 +7,17 @@ import {
   ApiParam,
   ApiProduces,
   ApiTags,
-  ApiUnauthorizedResponse,
+  ApiUnauthorizedResponse
 } from '@nestjs/swagger';
 import type { Response } from 'express';
 import { SessionGuard } from '../auth/presentation/guards/session.guard.js';
 import type { AuthenticatedRequest } from '../auth/presentation/http.types.js';
 import { OrdersService } from './application/orders.service.js';
-import { OrderIdParamsDto, OrderResponseDto, OrdersListResponseDto } from './presentation/dto/orders.dto.js';
+import {
+  OrderIdParamsDto,
+  OrderResponseDto,
+  OrdersListResponseDto
+} from './presentation/dto/orders.dto.js';
 
 @ApiTags('orders')
 @ApiCookieAuth('session')
@@ -36,17 +40,25 @@ export class OrdersController {
   @ApiProduces('application/pdf')
   @ApiOkResponse({
     description: 'PDF invoice',
-    content: { 'application/pdf': { schema: { type: 'string', format: 'binary' } } },
+    content: {
+      'application/pdf': { schema: { type: 'string', format: 'binary' } }
+    }
   })
   @ApiNotFoundResponse({ description: 'Order not found' })
   getInvoice(
     @Param() params: OrderIdParamsDto,
     @Req() request: AuthenticatedRequest,
-    @Res({ passthrough: true }) response: Response,
+    @Res({ passthrough: true }) response: Response
   ): Buffer {
-    const invoice = this.ordersService.getInvoiceForUser(request.user.id, params.id);
+    const invoice = this.ordersService.getInvoiceForUser(
+      request.user.id,
+      params.id
+    );
     response.setHeader('Content-Type', 'application/pdf');
-    response.setHeader('Content-Disposition', `attachment; filename="${invoice.filename}"`);
+    response.setHeader(
+      'Content-Disposition',
+      `attachment; filename="${invoice.filename}"`
+    );
     response.setHeader('Content-Length', invoice.content.length);
     return invoice.content;
   }
@@ -56,7 +68,10 @@ export class OrdersController {
   @ApiParam({ name: 'id', type: Number, example: 853933 })
   @ApiOkResponse({ type: OrderResponseDto })
   @ApiNotFoundResponse({ description: 'Order not found' })
-  findOne(@Param() params: OrderIdParamsDto, @Req() request: AuthenticatedRequest): OrderResponseDto {
+  findOne(
+    @Param() params: OrderIdParamsDto,
+    @Req() request: AuthenticatedRequest
+  ): OrderResponseDto {
     return this.ordersService.findOneForUser(request.user.id, params.id);
   }
 }

@@ -7,6 +7,9 @@
     "prepare": "lefthook install",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "lint:web": "pnpm --dir web lint",
+    "lint:api": "pnpm --dir api lint",
+    "lint": "pnpm lint:web && pnpm lint:api",
     "dev": "set -a; . ./.env; set +a; (pnpm --filter api start:dev) & (PORT=\"$WEB_PORT\" pnpm --filter web dev); wait",
     "build": "pnpm --parallel --filter api --filter web build",
     "generate:api-client": "set -a; . ./.env; set +a; pnpm --filter @cms-prototype/api-client generate"

@@ -13,15 +13,15 @@ async function bootstrap() {
   const configService = app.get(ConfigService);
   app.enableCors({
     origin: configService.getOrThrow<string>('WEB_ORIGIN'),
-    credentials: true,
+    credentials: true
   });
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
       forbidNonWhitelisted: true,
       transform: true,
-      transformOptions: { enableImplicitConversion: true },
-    }),
+      transformOptions: { enableImplicitConversion: true }
+    })
   );
 
   const swaggerConfig = new DocumentBuilder()
@@ -31,7 +31,9 @@ async function bootstrap() {
     .build();
   const document = SwaggerModule.createDocument(app, swaggerConfig);
   SwaggerModule.setup('docs', app, document);
-  app.getHttpAdapter().get('/docs-json', (_request, response) => response.json(document));
+  app
+    .getHttpAdapter()
+    .get('/docs-json', (_request, response) => response.json(document));
 
   await app.listen(configService.getOrThrow<number>('PORT'));
 }

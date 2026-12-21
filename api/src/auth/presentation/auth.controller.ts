@@ -1,5 +1,21 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, Res, UseGuards } from '@nestjs/common';
-import { ApiNoContentResponse, ApiOkResponse, ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+  Req,
+  Res,
+  UseGuards
+} from '@nestjs/common';
+import {
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiOperation,
+  ApiResponse,
+  ApiTags
+} from '@nestjs/swagger';
 import { ConfigService } from '@nestjs/config';
 import { plainToInstance } from 'class-transformer';
 import type { Request, Response } from 'express';
@@ -15,13 +31,16 @@ const SESSION_COOKIE = 'session';
 export class AuthController {
   constructor(
     private readonly authService: AuthService,
-    private readonly configService: ConfigService,
+    private readonly configService: ConfigService
   ) {}
 
   @Post('register')
   @ApiOperation({ summary: 'Register a user and start a session' })
   @ApiResponse({ status: 201, description: 'Session created' })
-  async register(@Body() dto: RegisterDto, @Res({ passthrough: true }) response: Response): Promise<void> {
+  async register(
+    @Body() dto: RegisterDto,
+    @Res({ passthrough: true }) response: Response
+  ): Promise<void> {
     this.setSessionCookie(response, await this.authService.register(dto));
   }
 
@@ -29,15 +48,24 @@ export class AuthController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Log in and start a session' })
   @ApiNoContentResponse({ description: 'Session created' })
-  async login(@Body() dto: LoginDto, @Res({ passthrough: true }) response: Response): Promise<void> {
-    this.setSessionCookie(response, await this.authService.login(dto.email, dto.password));
+  async login(
+    @Body() dto: LoginDto,
+    @Res({ passthrough: true }) response: Response
+  ): Promise<void> {
+    this.setSessionCookie(
+      response,
+      await this.authService.login(dto.email, dto.password)
+    );
   }
 
   @Post('logout')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'End the current session' })
   @ApiNoContentResponse({ description: 'Session ended' })
-  logout(@Req() request: Request, @Res({ passthrough: true }) response: Response): void {
+  logout(
+    @Req() request: Request,
+    @Res({ passthrough: true }) response: Response
+  ): void {
     this.authService.logout(request.cookies?.[SESSION_COOKIE]);
     response.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }
@@ -47,7 +75,9 @@ export class AuthController {
   @ApiOperation({ summary: 'Get the current user' })
   @ApiOkResponse({ type: UserResponseDto })
   me(@Req() request: AuthenticatedRequest): UserResponseDto {
-    return plainToInstance(UserResponseDto, request.user, { excludeExtraneousValues: true });
+    return plainToInstance(UserResponseDto, request.user, {
+      excludeExtraneousValues: true
+    });
   }
 
   private setSessionCookie(response: Response, token: string): void {
@@ -58,9 +88,10 @@ export class AuthController {
     return {
       httpOnly: true,
       sameSite: 'lax' as const,
-      secure: this.configService.getOrThrow<string>('NODE_ENV') === 'production',
+      secure:
+        this.configService.getOrThrow<string>('NODE_ENV') === 'production',
       path: '/',
-      maxAge: this.configService.getOrThrow<number>('SESSION_TTL_MS'),
+      maxAge: this.configService.getOrThrow<number>('SESSION_TTL_MS')
     };
   }
 }

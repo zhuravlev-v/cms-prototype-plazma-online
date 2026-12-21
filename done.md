@@ -1,4 +1,3 @@
-
 - Сконфигурирован корневой pnpm workspace для приложений `api` и `web`.
 - Добавлены корневые команды `dev` и `build` для запуска приложений через workspace.
 - `api` инициализирован с помощью nest cli
@@ -9,3 +8,4 @@
 - Модуль `auth` разложен по слоям `application`, `presentation`, `domain` и `infrastructure`.
 - Реализованы защищённые эндпоинты заявок `GET /orders`, `GET /orders/:id` и `GET /orders/:id/invoice` на in-memory fixture заявки №853933.
 - Добавлен workspace-пакет `@cms-prototype/api-client` с общими типами и cookie-aware клиентом API, настроена генерация через Orval.
+- Корневой форматтер расширен на весь проект, а `.agents` исключены из Prettier и Lefthook.

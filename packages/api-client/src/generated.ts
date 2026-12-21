@@ -94,12 +94,15 @@ export const authLogin = (body: LoginDto) =>
     body: JSON.stringify(body),
   });
 
-export const authLogout = () => customFetch<void>('/auth/logout', { method: 'POST' });
+export const authLogout = () =>
+  customFetch<void>('/auth/logout', { method: 'POST' });
 
 export const authMe = () => customFetch<User>('/auth/me');
 
 export const ordersFindAll = () => customFetch<OrdersList>('/orders');
 
-export const ordersFindOne = (id: number) => customFetch<Order>(`/orders/${id}`);
+export const ordersFindOne = (id: number) =>
+  customFetch<Order>(`/orders/${id}`);
 
-export const ordersGetInvoice = (id: number) => customFetch<Blob>(`/orders/${id}/invoice`);
+export const ordersGetInvoice = (id: number) =>
+  customFetch<Blob>(`/orders/${id}/invoice`);

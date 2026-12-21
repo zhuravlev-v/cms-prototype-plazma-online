@@ -1,7 +1,10 @@
 import { Expose, Type } from 'class-transformer';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsInt, Min } from 'class-validator';
-import type { OrderPaymentStatus, OrderProcessingStatus } from '../../domain/order.types.js';
+import type {
+  OrderPaymentStatus,
+  OrderProcessingStatus
+} from '../../domain/order.types.js';
 
 export class OrderIdParamsDto {
   @ApiProperty({ example: 853933 })
@@ -37,7 +40,9 @@ export class OrderPayerResponseDto {
   isFictional!: boolean;
 
   @Expose()
-  @ApiProperty({ example: 'Вымышленные учебные реквизиты. Не для реальных платежей.' })
+  @ApiProperty({
+    example: 'Вымышленные учебные реквизиты. Не для реальных платежей.'
+  })
   note!: string;
 }
 
@@ -69,11 +74,16 @@ export class OrderItemResponseDto {
   id!: number;
 
   @Expose()
-  @ApiProperty({ example: 'Труба НПВХ для наружной канализации SN4 Ду110, 3 м' })
+  @ApiProperty({
+    example: 'Труба НПВХ для наружной канализации SN4 Ду110, 3 м'
+  })
   clientName!: string;
 
   @Expose()
-  @ApiProperty({ example: 'Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм', nullable: true })
+  @ApiProperty({
+    example: 'Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм',
+    nullable: true
+  })
   supplierName!: string | null;
 
   @Expose()
@@ -115,7 +125,10 @@ export class OrderSummaryResponseDto {
   number!: string;
 
   @Expose()
-  @ApiProperty({ enum: ['processing', 'completed', 'cancelled'], example: 'processing' })
+  @ApiProperty({
+    enum: ['processing', 'completed', 'cancelled'],
+    example: 'processing'
+  })
   processingStatus!: OrderProcessingStatus;
 
   @Expose()

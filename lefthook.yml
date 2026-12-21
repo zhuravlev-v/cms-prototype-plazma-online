@@ -8,6 +8,8 @@ pre-commit:
   jobs:
     - name: prettier
       glob: '*.{js,mjs,cjs,ts,tsx,vue,css,scss,json,md,yml,yaml}'
+      exclude:
+        - '**/.agents/**'
       run: pnpm exec prettier --check {staged_files}
 
     - name: lint web

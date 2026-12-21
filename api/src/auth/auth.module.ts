@@ -8,6 +8,6 @@ import { UsersRepository } from './infrastructure/repositories/users.repository.
 @Module({
   controllers: [AuthController],
   providers: [AuthService, SessionGuard, SessionsRepository, UsersRepository],
-  exports: [AuthService, SessionGuard],
+  exports: [AuthService, SessionGuard]
 })
 export class AuthModule {}

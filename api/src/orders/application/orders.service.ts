@@ -3,7 +3,11 @@ import { plainToInstance } from 'class-transformer';
 import { createInvoicePdf } from '../infrastructure/documents/invoice-pdf.js';
 import { OrdersRepository } from '../infrastructure/repositories/orders.repository.js';
 import type { Order } from '../domain/order.types.js';
-import { OrderResponseDto, OrderSummaryResponseDto, OrdersListResponseDto } from '../presentation/dto/orders.dto.js';
+import {
+  OrderResponseDto,
+  OrderSummaryResponseDto,
+  OrdersListResponseDto
+} from '../presentation/dto/orders.dto.js';
 
 @Injectable()
 export class OrdersService {
@@ -15,23 +19,30 @@ export class OrdersService {
       OrdersListResponseDto,
       {
         items: orders.map((order) => this.toSummary(order)),
-        total: orders.length,
+        total: orders.length
       },
-      { excludeExtraneousValues: true },
+      { excludeExtraneousValues: true }
     );
   }
 
   findOneForUser(userId: number, orderId: number): OrderResponseDto {
-    return plainToInstance(OrderResponseDto, this.getOrderOrThrow(userId, orderId), {
-      excludeExtraneousValues: true,
-    });
+    return plainToInstance(
+      OrderResponseDto,
+      this.getOrderOrThrow(userId, orderId),
+      {
+        excludeExtraneousValues: true
+      }
+    );
   }
 
-  getInvoiceForUser(userId: number, orderId: number): { filename: string; content: Buffer } {
+  getInvoiceForUser(
+    userId: number,
+    orderId: number
+  ): { filename: string; content: Buffer } {
     const order = this.getOrderOrThrow(userId, orderId);
     return {
       filename: order.invoice.filename,
-      content: createInvoicePdf(order),
+      content: createInvoicePdf(order)
     };
   }
 
@@ -45,6 +56,8 @@ export class OrdersService {
   }
 
   private toSummary(order: Order): OrderSummaryResponseDto {
-    return plainToInstance(OrderSummaryResponseDto, order, { excludeExtraneousValues: true });
+    return plainToInstance(OrderSummaryResponseDto, order, {
+      excludeExtraneousValues: true
+    });
   }
 }

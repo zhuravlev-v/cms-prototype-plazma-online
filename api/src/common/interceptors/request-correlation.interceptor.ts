@@ -1,4 +1,10 @@
-import { CallHandler, ExecutionContext, Injectable, Logger, NestInterceptor } from '@nestjs/common';
+import {
+  CallHandler,
+  ExecutionContext,
+  Injectable,
+  Logger,
+  NestInterceptor
+} from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import type { Request, Response } from 'express';
 import { Observable, tap } from 'rxjs';
@@ -23,19 +29,26 @@ export class RequestCorrelationInterceptor implements NestInterceptor {
     return next.handle().pipe(
       tap({
         next: () => this.logRequest(request, response, requestId, startedAt),
-        error: () => this.logRequest(request, response, requestId, startedAt),
-      }),
+        error: () => this.logRequest(request, response, requestId, startedAt)
+      })
     );
   }
 
-  private logRequest(request: RequestWithId, response: Response, requestId: string, startedAt: number): void {
-    this.logger.log(JSON.stringify({
-      event: 'http.request',
-      requestId,
-      method: request.method,
-      path: request.originalUrl,
-      statusCode: response.statusCode,
-      durationMs: Date.now() - startedAt,
-    }));
+  private logRequest(
+    request: RequestWithId,
+    response: Response,
+    requestId: string,
+    startedAt: number
+  ): void {
+    this.logger.log(
+      JSON.stringify({
+        event: 'http.request',
+        requestId,
+        method: request.method,
+        path: request.originalUrl,
+        statusCode: response.statusCode,
+        durationMs: Date.now() - startedAt
+      })
+    );
   }
 }

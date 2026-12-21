@@ -25,14 +25,14 @@ export class OrdersRepository {
           address: 'Учебный адрес, дом 0',
           email: 'buyer@example.com',
           isFictional: true,
-          note: 'Вымышленные учебные реквизиты. Не для реальных платежей.',
+          note: 'Вымышленные учебные реквизиты. Не для реальных платежей.'
         },
         invoice: {
           number: 'DEMO-853933',
           filename: 'invoice-demo.pdf',
           url: '/orders/853933/invoice',
           isTraining: true,
-          note: 'Учебный счёт. Не для реальных платежей.',
+          note: 'Учебный счёт. Не для реальных платежей.'
         },
         items: [
           {
@@ -45,19 +45,20 @@ export class OrdersRepository {
             unitPriceKopecks: 203_800,
             lineTotalKopecks: 1_630_400,
             shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 2,
             clientName: 'Труба НПВХ SN4 Ду110, 2 м',
-            supplierName: 'Труба ПВХ для наружной канализации DN110 SN4, 2000 мм',
+            supplierName:
+              'Труба ПВХ для наружной канализации DN110 SN4, 2000 мм',
             supplierSku: 'DEMO-002',
             quantity: 32,
             unit: 'шт.',
             unitPriceKopecks: 90_500,
             lineTotalKopecks: 2_896_000,
             shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 3,
@@ -69,7 +70,7 @@ export class OrdersRepository {
             unitPriceKopecks: 41_000,
             lineTotalKopecks: 492_000,
             shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 4,
@@ -81,7 +82,7 @@ export class OrdersRepository {
             unitPriceKopecks: 45_500,
             lineTotalKopecks: 455_000,
             shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 5,
@@ -93,19 +94,20 @@ export class OrdersRepository {
             unitPriceKopecks: 98_000,
             lineTotalKopecks: 588_000,
             shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 6,
             clientName: 'Муфта DN110',
-            supplierName: 'Муфта ПВХ соединительная для наружной канализации DN110',
+            supplierName:
+              'Муфта ПВХ соединительная для наружной канализации DN110',
             supplierSku: 'DEMO-006',
             quantity: 14,
             unit: 'шт.',
             unitPriceKopecks: 26_500,
             lineTotalKopecks: 371_000,
             shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 7,
@@ -117,19 +119,20 @@ export class OrdersRepository {
             unitPriceKopecks: 19_000,
             lineTotalKopecks: 152_000,
             shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 8,
             clientName: 'Труба DN160, 3 м',
-            supplierName: 'Труба ПВХ для наружной канализации DN160 SN4, 3000 мм',
+            supplierName:
+              'Труба ПВХ для наружной канализации DN160 SN4, 3000 мм',
             supplierSku: 'DEMO-008',
             quantity: 10,
             unit: 'шт.',
             unitPriceKopecks: 487_000,
             lineTotalKopecks: 4_870_000,
             shippingEta: '5-7 рабочих дней после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 9,
@@ -141,7 +144,7 @@ export class OrdersRepository {
             unitPriceKopecks: 862_100,
             lineTotalKopecks: 1_724_200,
             shippingEta: '5-7 рабочих дней после оплаты',
-            status: 'matched',
+            status: 'matched'
           },
           {
             id: 10,
@@ -153,15 +156,17 @@ export class OrdersRepository {
             unitPriceKopecks: null,
             lineTotalKopecks: null,
             shippingEta: null,
-            status: 'pending',
-          },
-        ],
-      },
-    ],
+            status: 'pending'
+          }
+        ]
+      }
+    ]
   ]);
 
   findByOwnerId(ownerId: number): Order[] {
-    return [...this.orders.values()].filter((order) => order.ownerId === ownerId);
+    return [...this.orders.values()].filter(
+      (order) => order.ownerId === ownerId
+    );
   }
 
   findByIdAndOwnerId(id: number, ownerId: number): Order | undefined {

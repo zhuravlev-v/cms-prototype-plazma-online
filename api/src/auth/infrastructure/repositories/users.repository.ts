@@ -13,8 +13,9 @@ export class UsersRepository {
       email: 'user@user.com',
       inn: '0000000000',
       kpp: '000000000',
-      passwordHash: '094c93f877d81052cff60225842122d623064939719f3aa86b99400513bf52a67a9d6421c0e1a92b04763a7382880706a32046e9fcf05fbc595dd3c3ea9830e9',
-      passwordSalt: 'cms-prototype-seed-salt',
+      passwordHash:
+        '094c93f877d81052cff60225842122d623064939719f3aa86b99400513bf52a67a9d6421c0e1a92b04763a7382880706a32046e9fcf05fbc595dd3c3ea9830e9',
+      passwordSalt: 'cms-prototype-seed-salt'
     });
   }
 

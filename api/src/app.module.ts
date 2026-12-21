@@ -13,18 +13,18 @@ import { validateEnvironment } from './config/configuration.js';
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: ['.env', '../.env'],
-      validate: validateEnvironment,
+      validate: validateEnvironment
     }),
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 10 }]),
     AuthModule,
-    OrdersModule,
+    OrdersModule
   ],
   controllers: [],
   providers: [
     { provide: APP_FILTER, useClass: HttpExceptionFilter },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_INTERCEPTOR, useClass: ClassSerializerInterceptor },
-    { provide: APP_INTERCEPTOR, useClass: RequestCorrelationInterceptor },
-  ],
+    { provide: APP_INTERCEPTOR, useClass: RequestCorrelationInterceptor }
+  ]
 })
 export class AppModule {}
