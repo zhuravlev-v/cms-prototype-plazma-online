@@ -15,8 +15,8 @@
   const errorMessage = ref('');
 
   const loginForm = reactive<LoginDto>({
-    email: 'demo@example.com',
-    password: 'demo1234',
+    email: 'user@user.com',
+    password: 'user123',
   });
 
   const registerForm = reactive<RegisterDto>({
