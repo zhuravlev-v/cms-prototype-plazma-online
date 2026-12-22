@@ -1,0 +1,94 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  inn          String
+  kpp          String
+  address      String?
+  passwordHash String
+  passwordSalt String
+  sessions     Session[]
+  orders       Order[]
+}
+
+model Session {
+  tokenHash String   @id @db.Char(64)
+  userId    Int
+  expiresAt DateTime @db.Timestamptz(3)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt])
+}
+
+enum OrderProcessingStatus {
+  processing
+  completed
+  cancelled
+}
+
+enum OrderProcessingStage {
+  received
+  matching
+  partially_matched
+  ready_for_payment
+  fulfilled
+}
+
+enum OrderPaymentStatus {
+  unpaid
+  paid
+  refunded
+}
+
+model Order {
+  id               Int                   @id @default(autoincrement())
+  number           String                @unique
+  ownerId          Int
+  processingStatus OrderProcessingStatus @default(processing)
+  processingStage  OrderProcessingStage  @default(received)
+  paymentStatus    OrderPaymentStatus    @default(unpaid)
+  currency         String                @default("RUB")
+  payerName        String
+  payerInn         String
+  payerKpp         String
+  payerAddress     String
+  payerEmail       String
+  payerNote        String                @default("")
+  owner            User                  @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  items            OrderItem[]
+
+  @@index([ownerId, id])
+}
+
+enum OrderItemStatus {
+  matched
+  pending
+}
+
+model OrderItem {
+  id                 Int             @id @default(autoincrement())
+  orderId            Int
+  clientName         String
+  supplierName       String?
+  supplierSku        String?
+  quantity           Int
+  unit               String
+  unitPriceKopecks   Int?
+  lineTotalKopecks   Int?
+  shippingEta        String?
+  status             OrderItemStatus @default(pending)
+  order              Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+
+  @@index([orderId])
+}

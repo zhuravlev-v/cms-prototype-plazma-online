@@ -1,4 +1,5 @@
 /node_modules
+/api/src/generated/prisma
 
 # Local env files
 .env

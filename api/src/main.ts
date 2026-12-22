@@ -4,6 +4,8 @@ import { ConfigService } from '@nestjs/config';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
+import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaClient } from './generated/prisma/client.js';
 import { AppModule } from './app.module.js';
 
 async function bootstrap() {
@@ -11,6 +13,22 @@ async function bootstrap() {
   app.use(helmet());
   app.use(cookieParser());
   const configService = app.get(ConfigService);
+  const database = new PrismaClient({
+    adapter: new PrismaPg({
+      connectionString: configService.getOrThrow<string>('DATABASE_URL'),
+      connectionTimeoutMillis: 5000
+    })
+  });
+  try {
+    await database.$connect();
+  } catch (error) {
+    await app.close();
+    throw new Error('Unable to connect to PostgreSQL (DATABASE_URL)', {
+      cause: error
+    });
+  } finally {
+    await database.$disconnect();
+  }
   app.enableCors({
     origin: configService.getOrThrow<string>('WEB_ORIGIN'),
     credentials: true

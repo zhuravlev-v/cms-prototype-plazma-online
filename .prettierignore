@@ -4,4 +4,5 @@ node_modules
 dist
 coverage
 **/.agents/**
+**/src/generated/**
 **/pnpm-lock.yaml
