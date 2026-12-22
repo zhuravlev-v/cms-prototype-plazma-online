@@ -64,7 +64,6 @@ model Order {
   payerKpp         String
   payerAddress     String
   payerEmail       String
-  payerNote        String                @default("")
   owner            User                  @relation(fields: [ownerId], references: [id], onDelete: Restrict)
   items            OrderItem[]
 

@@ -13,6 +13,7 @@
   const isLoading = computed(() => orderQuery.isPending.value);
   const hasError = computed(() => orderQuery.isError.value);
   const isInvoicePending = computed(() => invoiceMutation.isPending.value);
+  const hasInvoiceError = computed(() => invoiceMutation.isError.value);
 
   const order = computed(() => orderQuery.data.value);
 
@@ -29,17 +30,22 @@
     ),
   );
   async function downloadInvoice() {
-    if (!order.value) return;
+    if (!order.value?.invoice.isAvailable) return;
 
-    const blob = await invoiceMutation.mutateAsync(order.value.id);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = order.value.invoice.filename;
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
+    invoiceMutation.reset();
+    try {
+      const blob = await invoiceMutation.mutateAsync(order.value.id);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = order.value.invoice.filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch {
+      await orderQuery.refetch();
+    }
   }
 </script>
 
@@ -91,8 +97,15 @@
 
       <OrdersInvoice
         :invoice="order.invoice"
+        :processing-status="order.processingStatus"
         :is-pending="isInvoicePending"
         @download="downloadInvoice"
+      />
+      <UAlert
+        v-if="hasInvoiceError"
+        color="error"
+        title="Не удалось скачать счёт"
+        description="Данные заявки могли измениться. Проверьте доступность счёта и попробуйте снова."
       />
     </template>
   </section>

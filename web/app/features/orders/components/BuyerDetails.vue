@@ -33,12 +33,5 @@
         </dd>
       </div>
     </dl>
-    <UAlert
-      v-if="payer.note"
-      color="warning"
-      variant="subtle"
-      :description="payer.note"
-      class="mt-5"
-    />
   </UCard>
 </template>

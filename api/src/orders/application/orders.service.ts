@@ -1,4 +1,8 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
 import { plainToInstance } from 'class-transformer';
 import { createInvoicePdf } from '../infrastructure/documents/invoice-pdf.js';
 import { OrdersRepository } from '../infrastructure/repositories/orders.repository.js';
@@ -43,9 +47,13 @@ export class OrdersService {
     orderId: number
   ): Promise<{ filename: string; content: Buffer }> {
     const order = await this.getOrderOrThrow(userId, orderId);
+    if (!order.invoice.isAvailable) {
+      throw new ConflictException('Счёт пока недоступен для этой заявки');
+    }
+
     return {
       filename: order.invoice.filename,
-      content: createInvoicePdf(order)
+      content: await createInvoicePdf(order)
     };
   }
 

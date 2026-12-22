@@ -10,6 +10,15 @@ function toOrder(order: DatabaseOrder & { items: DatabaseOrderItem[] }): Order {
   const processedCount = order.items.filter(
     (item) => item.status === 'matched'
   ).length;
+  const isAvailable =
+    order.processingStatus !== 'cancelled' &&
+    order.items.length > 0 &&
+    order.items.every(
+      (item) =>
+        item.status === 'matched' &&
+        item.unitPriceKopecks !== null &&
+        item.lineTotalKopecks !== null
+    );
 
   return {
     id: order.id,
@@ -30,15 +39,13 @@ function toOrder(order: DatabaseOrder & { items: DatabaseOrderItem[] }): Order {
       inn: order.payerInn,
       kpp: order.payerKpp,
       address: order.payerAddress,
-      email: order.payerEmail,
-      note: order.payerNote
+      email: order.payerEmail
     },
     invoice: {
-      number: `DEMO-${order.number}`,
-      filename: `invoice-${order.number}.pdf`,
+      number: order.number,
+      filename: `invoice-${order.number.replaceAll(/[^a-zA-Z0-9_-]/g, '_')}.pdf`,
       url: `/orders/${order.id}/invoice`,
-      isTraining: true,
-      note: 'Учебный счёт. Не для реальных платежей.'
+      isAvailable
     },
     items: order.items.map((item) => ({
       id: item.id,

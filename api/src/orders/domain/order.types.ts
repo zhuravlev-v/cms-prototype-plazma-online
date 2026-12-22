@@ -30,15 +30,13 @@ export interface OrderPayer {
   kpp: string;
   address: string;
   email: string;
-  note: string;
 }
 
 export interface OrderInvoice {
   number: string;
   filename: string;
   url: string;
-  isTraining: boolean;
-  note: string;
+  isAvailable: boolean;
 }
 
 export interface Order {

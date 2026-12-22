@@ -1,6 +1,7 @@
 import { Controller, Get, Param, Req, Res, UseGuards } from '@nestjs/common';
 import {
   ApiCookieAuth,
+  ApiConflictResponse,
   ApiNotFoundResponse,
   ApiOkResponse,
   ApiOperation,
@@ -47,6 +48,7 @@ export class OrdersController {
     }
   })
   @ApiNotFoundResponse({ description: 'Order not found' })
+  @ApiConflictResponse({ description: 'Invoice is not available' })
   async getInvoice(
     @Param() params: OrderIdParamsDto,
     @Req() request: AuthenticatedRequest,

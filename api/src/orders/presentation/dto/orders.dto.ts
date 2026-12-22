@@ -17,7 +17,7 @@ export class OrderIdParamsDto {
 
 export class OrderPayerResponseDto {
   @Expose()
-  @ApiProperty({ example: 'ООО Учебный покупатель' })
+  @ApiProperty({ example: 'ООО Покупатель' })
   name!: string;
 
   @Expose()
@@ -29,27 +29,21 @@ export class OrderPayerResponseDto {
   kpp!: string;
 
   @Expose()
-  @ApiProperty({ example: 'Учебный адрес, дом 0' })
+  @ApiProperty({ example: 'г. Москва, ул. Центральная, д. 1' })
   address!: string;
 
   @Expose()
   @ApiProperty({ example: 'buyer@example.com' })
   email!: string;
-
-  @Expose()
-  @ApiProperty({
-    example: 'Вымышленные учебные реквизиты. Не для реальных платежей.'
-  })
-  note!: string;
 }
 
 export class OrderInvoiceResponseDto {
   @Expose()
-  @ApiProperty({ example: 'DEMO-853933' })
+  @ApiProperty({ example: '853933' })
   number!: string;
 
   @Expose()
-  @ApiProperty({ example: 'invoice-demo.pdf' })
+  @ApiProperty({ example: 'invoice-853933.pdf' })
   filename!: string;
 
   @Expose()
@@ -57,12 +51,8 @@ export class OrderInvoiceResponseDto {
   url!: string;
 
   @Expose()
-  @ApiProperty({ example: true })
-  isTraining!: boolean;
-
-  @Expose()
-  @ApiProperty({ example: 'Учебный счёт. Не для реальных платежей.' })
-  note!: string;
+  @ApiProperty({ example: false })
+  isAvailable!: boolean;
 }
 
 export class OrderItemResponseDto {
@@ -84,7 +74,7 @@ export class OrderItemResponseDto {
   supplierName!: string | null;
 
   @Expose()
-  @ApiProperty({ example: 'DEMO-001', nullable: true })
+  @ApiProperty({ example: 'SKU-001', nullable: true })
   supplierSku!: string | null;
 
   @Expose()

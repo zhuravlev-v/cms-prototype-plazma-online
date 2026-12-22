@@ -9,12 +9,12 @@ if (existsSync(rootEnvPath)) {
 
 export default defineConfig({
   cms: {
-    input: `${process.env.API_BASE_URL}/docs-json`,
+    input: process.env.OPENAPI_INPUT ?? `${process.env.API_BASE_URL}/docs-json`,
     output: {
       target: './src/generated.ts',
       client: 'fetch',
       mode: 'single',
-      clean: true,
+      clean: false,
       override: {
         mutator: {
           path: './src/fetcher.ts',

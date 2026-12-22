@@ -18,8 +18,8 @@
   },
   "exports": {
     ".": {
-      "types": "./src/generated.ts",
-      "import": "./src/generated.ts"
+      "types": "./src/index.ts",
+      "import": "./src/index.ts"
     }
   }
 }

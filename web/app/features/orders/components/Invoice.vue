@@ -3,6 +3,7 @@
 
   defineProps<{
     invoice: Order['invoice'];
+    processingStatus: Order['processingStatus'];
     isPending: boolean;
   }>();
 
@@ -24,14 +25,19 @@
         <p class="mt-2 text-sm text-muted">
           {{ invoice.number }} · {{ invoice.filename }}
         </p>
-        <p class="mt-1 text-xs text-dimmed">
-          {{ invoice.note }}
+        <p v-if="!invoice.isAvailable" class="mt-1 text-xs text-dimmed">
+          {{
+            processingStatus === 'cancelled'
+              ? 'Счёт недоступен для отменённой заявки.'
+              : 'Счёт появится после подбора всех позиций заявки.'
+          }}
         </p>
       </div>
       <UButton
         label="Скачать PDF"
         icon="i-lucide-download"
         :loading="isPending"
+        :disabled="!invoice.isAvailable"
         @click="$emit('download')"
       />
     </div>
