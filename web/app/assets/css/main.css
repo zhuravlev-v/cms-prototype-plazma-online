@@ -1,6 +1,16 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
+html {
+  background: var(--ui-bg);
+}
+
+body {
+  min-width: 320px;
+  background: var(--ui-bg);
+  color: var(--ui-text-highlighted);
+}
+
 @theme static {
   --font-sans: 'Public Sans', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;

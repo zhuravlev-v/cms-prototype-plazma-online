@@ -1,64 +1,51 @@
-# Nuxt Starter Template
+# Кабинет покупателя
 
-[![Nuxt UI](https://img.shields.io/badge/Made%20with-Nuxt%20UI-00DC82?logo=nuxt&labelColor=020420)](https://ui.nuxt.com)
+SPA на Nuxt, Vue, Nuxt UI и TanStack Query. Данные загружаются только через
+NestJS API и общий пакет `@cms-prototype/api-client`.
 
-Use this template to get started with [Nuxt UI](https://ui.nuxt.com) quickly.
+## Запуск
 
-- [Live demo](https://starter-template.nuxt.dev/)
-- [Documentation](https://ui.nuxt.com/docs/getting-started/installation/nuxt)
-
-<a href="https://starter-template.nuxt.dev/" target="_blank">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png">
-    <img alt="Nuxt Starter Template" src="https://ui.nuxt.com/assets/templates/nuxt/starter-light.png" width="830" height="466">
-  </picture>
-</a>
-
-> The starter template for Vue is on https://github.com/nuxt-ui-templates/starter-vue.
-
-## Quick Start
-
-```bash [Terminal]
-npm create nuxt@latest -- -t ui
-```
-
-## Deploy your own
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-name=starter&repository-url=https%3A%2F%2Fgithub.com%2Fnuxt-ui-templates%2Fstarter&demo-image=https%3A%2F%2Fui.nuxt.com%2Fassets%2Ftemplates%2Fnuxt%2Fstarter-dark.png&demo-url=https%3A%2F%2Fstarter-template.nuxt.dev%2F&demo-title=Nuxt%20Starter%20Template&demo-description=A%20minimal%20template%20to%20get%20started%20with%20Nuxt%20UI.)
-
-## Setup
-
-Make sure to install the dependencies:
+Из директории `cms-prototype`:
 
 ```bash
 pnpm install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
+cp .env.example .env
 pnpm dev
 ```
 
-## Production
+Frontend доступен на `http://localhost:3000`, API — на `http://localhost:3001`.
 
-Build the application for production:
+## Демо-доступ
+
+- Email: `demo@example.com`
+- Пароль: `demo1234`
+
+## Возможности MVP
+
+- вход, регистрация и выход через HTTP-only cookie-сессию;
+- восстановление сессии после обновления страницы;
+- список заявок текущего пользователя;
+- детали заявки с отдельными статусами обработки и оплаты;
+- раздельные таблицы подобранных и ожидающих позиций;
+- промежуточный итог в рублях;
+- скачивание учебного PDF-счёта.
+
+Переключатель демонстрационных состояний доступен только в dev-режиме и не
+изменяет данные API.
+
+## Ограничения MVP
+
+- API использует in-memory хранилище;
+- данные заявки и PDF являются учебными;
+- постоянное хранение, production-хеширование паролей и реальная оплата
+  относятся ко второй итерации.
+
+## Публикация
+
+Перед публикацией задайте `VITE_WEB_API_BASE_URL` с HTTPS-адресом API и
+соберите frontend:
 
 ```bash
-pnpm build
+pnpm --filter web build
+pnpm --filter web preview
 ```
-
-Locally preview production build:
-
-```bash
-pnpm preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
-
-## Renovate integration
-
-Install [Renovate GitHub app](https://github.com/apps/renovate/installations/select_target) on your repository and you are good to go.

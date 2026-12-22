@@ -1,5 +1,7 @@
 import { customFetch } from './fetcher.js';
 
+export { ApiError } from './fetcher.js';
+
 export type User = {
   id: number;
   name: string;
@@ -84,6 +86,7 @@ export const authRegister = (body: RegisterDto) =>
   customFetch<void>('/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    skipAuthRedirect: true,
     body: JSON.stringify(body),
   });
 
@@ -91,6 +94,7 @@ export const authLogin = (body: LoginDto) =>
   customFetch<void>('/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    skipAuthRedirect: true,
     body: JSON.stringify(body),
   });
 

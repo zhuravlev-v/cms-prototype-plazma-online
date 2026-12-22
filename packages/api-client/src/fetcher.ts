@@ -1,24 +1,62 @@
 /// <reference path="./env.d.ts" />
 export const API_BASE_URL = import.meta.env.VITE_WEB_API_BASE_URL ?? '';
 
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(
+    status: number,
+    message = `API request failed with status ${status}`,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
+export type CustomRequestInit = RequestInit & {
+  skipAuthRedirect?: boolean;
+};
+
 export async function customFetch<T>(
   url: string,
-  options: RequestInit = {},
+  options: CustomRequestInit = {},
 ): Promise<T> {
+  const { skipAuthRedirect, ...requestOptions } = options;
   const response = await fetch(`${API_BASE_URL}${url}`, {
-    ...options,
+    ...requestOptions,
     credentials: 'include',
     headers: {
       Accept: 'application/json',
-      ...options.headers,
+      ...requestOptions.headers,
     },
   });
 
   if (!response.ok) {
-    if (response.status === 401 && typeof window !== 'undefined') {
+    if (
+      response.status === 401 &&
+      !skipAuthRedirect &&
+      typeof window !== 'undefined' &&
+      window.location.pathname !== '/auth'
+    ) {
       window.location.assign('/auth');
     }
-    throw new Error(`API request failed with status ${response.status}`);
+
+    let message = `API request failed with status ${response.status}`;
+    try {
+      const payload = (await response.clone().json()) as {
+        message?: string | string[];
+      };
+      if (payload.message) {
+        message = Array.isArray(payload.message)
+          ? payload.message.join(', ')
+          : payload.message;
+      }
+    } catch {
+      // Keep the status-based message when the response is not JSON.
+    }
+
+    throw new ApiError(response.status, message);
   }
 
   if (response.status === 204) {

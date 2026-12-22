@@ -6,6 +6,14 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
+  ssr: false,
+
+  vite: {
+    server: {
+      cors: true,
+    },
+  },
+
   css: ['~/assets/css/main.css'],
 
   ui: {
@@ -16,10 +24,6 @@ export default defineNuxtConfig({
         'no-palette-colors': 'error',
       },
     },
-  },
-
-  routeRules: {
-    '/': { prerender: true },
   },
 
   compatibilityDate: '2026-06-30',
