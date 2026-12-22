@@ -10,9 +10,9 @@
     "lint:web": "pnpm --dir web lint",
     "lint:api": "pnpm --dir api lint",
     "lint": "pnpm lint:web && pnpm lint:api",
-    "dev": "set -a; . ./.env; set +a; (pnpm --filter api start:dev) & (PORT=\"$WEB_PORT\" pnpm --filter web dev); wait",
+    "dev": "(pnpm --filter api start:dev) & (pnpm --filter web dev); wait",
     "build": "pnpm --parallel --filter api --filter web build",
-    "generate:api-client": "set -a; . ./.env; set +a; pnpm --filter @cms-prototype/api-client generate"
+    "generate:api-client": "pnpm --filter @cms-prototype/api-client generate"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

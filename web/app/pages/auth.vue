@@ -158,7 +158,7 @@ watch(
           color="primary"
           variant="subtle"
           title="Демо-доступ"
-          description="demo@example.com / demo1234"
+          description="user@user.com / user123"
         />
         <UButton
           type="submit"

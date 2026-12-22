@@ -1,4 +1,11 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { defineConfig } from 'orval';
+
+const rootEnvPath = resolve(import.meta.dirname, '../../.env');
+if (existsSync(rootEnvPath)) {
+  process.loadEnvFile(rootEnvPath);
+}
 
 export default defineConfig({
   cms: {
