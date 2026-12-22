@@ -18,8 +18,12 @@ services:
   - type: web
     name: plazma-online-demo-web
     runtime: static
-    buildCommand: pnpm install --frozen-lockfile && pnpm --filter web build
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter web exec nuxt generate
     staticPublishPath: web/.output/public
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
     envVars:
       - key: VITE_WEB_API_BASE_URL
         sync: false
