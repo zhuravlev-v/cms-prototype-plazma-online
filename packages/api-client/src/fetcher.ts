@@ -66,7 +66,7 @@ export async function customFetch<T>(
   const contentType = response.headers
     .get('content-type')
     ?.split(';', 1)[0]
-    .trim()
+    ?.trim()
     .toLowerCase();
 
   if (contentType === 'application/json' || contentType?.endsWith('+json')) {

@@ -5,5 +5,7 @@ commit-msg:
 
 pre-commit:
   commands:
+    typecheck:
+      run: pnpm typecheck
     style-check:
       run: pnpm style:check

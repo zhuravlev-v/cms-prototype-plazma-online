@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "generate": "orval --config orval.config.ts",
+    "typecheck": "tsc --noEmit",
     "style:check": "prettier --check . && oxlint --type-aware src/",
     "style:fix": "prettier --write . && oxlint --type-aware --fix src/"
   },

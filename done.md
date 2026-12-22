@@ -16,3 +16,5 @@
 - Добавлены корневые `style:check` и `style:fix` для web, api и api-client: форматирование Prettier выполняется перед проверкой или автоисправлением линтинга.
 - Отключены конфликтующие с Prettier правила ESLint для Vue и TypeScript; проверено, что Prettier и ESLint в web проходят после форматирования и автоисправления.
 - Pre-commit hook Lefthook запускает корневой `pnpm style:check` и блокирует коммит при ненулевом коде завершения.
+- Добавлена корневая команда `pnpm typecheck` для проверки TypeScript в API и Web; pre-commit Lefthook блокирует коммит при ошибках типов.
+- Корневая `pnpm typecheck` также проверяет все пакеты в `packages/*`; для `api-client` добавлены TypeScript-конфигурация и команда проверки.

@@ -5,6 +5,7 @@
   "packageManager": "pnpm@10.15.0",
   "scripts": {
     "prepare": "lefthook install",
+    "typecheck": "pnpm --filter api exec tsc --noEmit && pnpm --filter './packages/**' --if-present typecheck && pnpm --filter web typecheck",
     "style:check": "pnpm -r --if-present style:check",
     "style:fix": "pnpm -r --if-present style:fix",
     "dev": "(pnpm --filter api start:dev) & (pnpm --filter web dev); wait",
