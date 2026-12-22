@@ -15,7 +15,7 @@ services:
       - key: WEB_ORIGIN
         sync: false
 
-  - type: web
+  - type: static
     name: plazma-online-demo-web
     plan: free
     buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter web build
