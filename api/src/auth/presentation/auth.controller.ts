@@ -85,11 +85,13 @@ export class AuthController {
   }
 
   private cookieOptions() {
+    const isProduction =
+      this.configService.getOrThrow<string>('NODE_ENV') === 'production';
+
     return {
       httpOnly: true,
-      sameSite: 'lax' as const,
-      secure:
-        this.configService.getOrThrow<string>('NODE_ENV') === 'production',
+      sameSite: isProduction ? ('none' as const) : ('lax' as const),
+      secure: isProduction,
       path: '/',
       maxAge: this.configService.getOrThrow<number>('SESSION_TTL_MS')
     };
