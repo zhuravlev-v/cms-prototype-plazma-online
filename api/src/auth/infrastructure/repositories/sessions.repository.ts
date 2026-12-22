@@ -1,19 +1,41 @@
 import { Injectable } from '@nestjs/common';
+import { createHash } from 'node:crypto';
+import { PrismaService } from '../../../database/prisma.service.js';
 import type { Session } from '../../domain/auth.types.js';
+
+function tokenHash(token: string): string {
+  return createHash('sha256').update(token).digest('hex');
+}
 
 @Injectable()
 export class SessionsRepository {
-  private readonly sessions = new Map<string, Session>();
+  constructor(private readonly prisma: PrismaService) {}
 
-  save(token: string, session: Session): void {
-    this.sessions.set(token, session);
+  async save(token: string, session: Session): Promise<void> {
+    await this.prisma.session.create({
+      data: {
+        tokenHash: tokenHash(token),
+        userId: session.userId,
+        expiresAt: new Date(session.expiresAt)
+      }
+    });
   }
 
-  findByToken(token: string): Session | undefined {
-    return this.sessions.get(token);
+  async findByToken(token: string): Promise<Session | undefined> {
+    const session = await this.prisma.session.findFirst({
+      where: {
+        tokenHash: tokenHash(token),
+        expiresAt: { gt: new Date() }
+      }
+    });
+    return session
+      ? { userId: session.userId, expiresAt: session.expiresAt.getTime() }
+      : undefined;
   }
 
-  delete(token: string): void {
-    this.sessions.delete(token);
+  async delete(token: string): Promise<void> {
+    await this.prisma.session.deleteMany({
+      where: { tokenHash: tokenHash(token) }
+    });
   }
 }

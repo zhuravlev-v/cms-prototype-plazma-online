@@ -1,175 +1,81 @@
 import { Injectable } from '@nestjs/common';
+import type {
+  Order as DatabaseOrder,
+  OrderItem as DatabaseOrderItem
+} from '../../../generated/prisma/client.js';
+import { PrismaService } from '../../../database/prisma.service.js';
 import type { Order } from '../../domain/order.types.js';
 
-const DEMO_ORDER_ID = 853933;
+function toOrder(order: DatabaseOrder & { items: DatabaseOrderItem[] }): Order {
+  const processedCount = order.items.filter(
+    (item) => item.status === 'matched'
+  ).length;
+
+  return {
+    id: order.id,
+    number: order.number,
+    ownerId: order.ownerId,
+    processingStatus: order.processingStatus,
+    processingStage: order.processingStage,
+    paymentStatus: order.paymentStatus,
+    processedCount,
+    totalCount: order.items.length,
+    currency: order.currency,
+    totalKopecks: order.items.reduce(
+      (total, item) => total + (item.lineTotalKopecks ?? 0),
+      0
+    ),
+    payer: {
+      name: order.payerName,
+      inn: order.payerInn,
+      kpp: order.payerKpp,
+      address: order.payerAddress,
+      email: order.payerEmail,
+      note: order.payerNote
+    },
+    invoice: {
+      number: `DEMO-${order.number}`,
+      filename: `invoice-${order.number}.pdf`,
+      url: `/orders/${order.id}/invoice`,
+      isTraining: true,
+      note: 'Учебный счёт. Не для реальных платежей.'
+    },
+    items: order.items.map((item) => ({
+      id: item.id,
+      clientName: item.clientName,
+      supplierName: item.supplierName,
+      supplierSku: item.supplierSku,
+      quantity: item.quantity,
+      unit: item.unit,
+      unitPriceKopecks: item.unitPriceKopecks,
+      lineTotalKopecks: item.lineTotalKopecks,
+      shippingEta: item.shippingEta,
+      status: item.status
+    }))
+  };
+}
 
 @Injectable()
 export class OrdersRepository {
-  private readonly orders = new Map<number, Order>([
-    [
-      DEMO_ORDER_ID,
-      {
-        id: DEMO_ORDER_ID,
-        number: '853933',
-        ownerId: 1,
-        processingStatus: 'processing',
-        paymentStatus: 'unpaid',
-        processedCount: 9,
-        totalCount: 10,
-        currency: 'RUB',
-        totalKopecks: 13_178_600,
-        payer: {
-          name: 'ООО Учебный покупатель',
-          inn: '0000000000',
-          kpp: '000000000',
-          address: 'Учебный адрес, дом 0',
-          email: 'buyer@example.com',
-          note: ''
-        },
-        invoice: {
-          number: 'DEMO-853933',
-          filename: 'invoice-demo.pdf',
-          url: '/orders/853933/invoice',
-          isTraining: true,
-          note: 'Учебный счёт. Не для реальных платежей.'
-        },
-        items: [
-          {
-            id: 1,
-            clientName: 'Труба НПВХ для наружной канализации SN4 Ду110, 3 м',
-            supplierName: 'Труба ПВХ Sinikon DN110×3,2 SN4, 3000 мм',
-            supplierSku: 'DEMO-001',
-            quantity: 8,
-            unit: 'шт.',
-            unitPriceKopecks: 203_800,
-            lineTotalKopecks: 1_630_400,
-            shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 2,
-            clientName: 'Труба НПВХ SN4 Ду110, 2 м',
-            supplierName:
-              'Труба ПВХ для наружной канализации DN110 SN4, 2000 мм',
-            supplierSku: 'DEMO-002',
-            quantity: 32,
-            unit: 'шт.',
-            unitPriceKopecks: 90_500,
-            lineTotalKopecks: 2_896_000,
-            shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 3,
-            clientName: 'Отвод DN110 45°',
-            supplierName: 'Отвод ПВХ для наружной канализации DN110, 45°',
-            supplierSku: 'DEMO-003',
-            quantity: 12,
-            unit: 'шт.',
-            unitPriceKopecks: 41_000,
-            lineTotalKopecks: 492_000,
-            shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 4,
-            clientName: 'Отвод DN110 87°',
-            supplierName: 'Отвод ПВХ для наружной канализации DN110, 87°',
-            supplierSku: 'DEMO-004',
-            quantity: 10,
-            unit: 'шт.',
-            unitPriceKopecks: 45_500,
-            lineTotalKopecks: 455_000,
-            shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 5,
-            clientName: 'Тройник DN110 45°',
-            supplierName: 'Тройник ПВХ для наружной канализации DN110, 45°',
-            supplierSku: 'DEMO-005',
-            quantity: 6,
-            unit: 'шт.',
-            unitPriceKopecks: 98_000,
-            lineTotalKopecks: 588_000,
-            shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 6,
-            clientName: 'Муфта DN110',
-            supplierName:
-              'Муфта ПВХ соединительная для наружной канализации DN110',
-            supplierSku: 'DEMO-006',
-            quantity: 14,
-            unit: 'шт.',
-            unitPriceKopecks: 26_500,
-            lineTotalKopecks: 371_000,
-            shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 7,
-            clientName: 'Заглушка DN110',
-            supplierName: 'Заглушка ПВХ для наружной канализации DN110',
-            supplierSku: 'DEMO-007',
-            quantity: 8,
-            unit: 'шт.',
-            unitPriceKopecks: 19_000,
-            lineTotalKopecks: 152_000,
-            shippingEta: '2-3 рабочих дня после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 8,
-            clientName: 'Труба DN160, 3 м',
-            supplierName:
-              'Труба ПВХ для наружной канализации DN160 SN4, 3000 мм',
-            supplierSku: 'DEMO-008',
-            quantity: 10,
-            unit: 'шт.',
-            unitPriceKopecks: 487_000,
-            lineTotalKopecks: 4_870_000,
-            shippingEta: '5-7 рабочих дней после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 9,
-            clientName: 'Клапан обратный DN110',
-            supplierName: 'Клапан обратный канализационный DN110',
-            supplierSku: 'DEMO-009',
-            quantity: 2,
-            unit: 'шт.',
-            unitPriceKopecks: 862_100,
-            lineTotalKopecks: 1_724_200,
-            shippingEta: '5-7 рабочих дней после оплаты',
-            status: 'matched'
-          },
-          {
-            id: 10,
-            clientName: 'Тройник DN160/110 45°',
-            supplierName: null,
-            supplierSku: null,
-            quantity: 4,
-            unit: 'шт.',
-            unitPriceKopecks: null,
-            lineTotalKopecks: null,
-            shippingEta: null,
-            status: 'pending'
-          }
-        ]
-      }
-    ]
-  ]);
+  constructor(private readonly prisma: PrismaService) {}
 
-  findByOwnerId(ownerId: number): Order[] {
-    return [...this.orders.values()].filter(
-      (order) => order.ownerId === ownerId
-    );
+  async findByOwnerId(ownerId: number): Promise<Order[]> {
+    const orders = await this.prisma.order.findMany({
+      where: { ownerId },
+      include: { items: { orderBy: { id: 'asc' } } },
+      orderBy: { id: 'desc' }
+    });
+    return orders.map(toOrder);
   }
 
-  findByIdAndOwnerId(id: number, ownerId: number): Order | undefined {
-    const order = this.orders.get(id);
-    return order?.ownerId === ownerId ? order : undefined;
+  async findByIdAndOwnerId(
+    id: number,
+    ownerId: number
+  ): Promise<Order | undefined> {
+    const order = await this.prisma.order.findFirst({
+      where: { id, ownerId },
+      include: { items: { orderBy: { id: 'asc' } } }
+    });
+    return order ? toOrder(order) : undefined;
   }
 }

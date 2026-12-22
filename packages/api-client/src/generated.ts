@@ -48,6 +48,17 @@ export const OrderSummaryResponseDtoProcessingStatus = {
   cancelled: 'cancelled',
 } as const;
 
+export type OrderSummaryResponseDtoProcessingStage =
+  (typeof OrderSummaryResponseDtoProcessingStage)[keyof typeof OrderSummaryResponseDtoProcessingStage];
+
+export const OrderSummaryResponseDtoProcessingStage = {
+  received: 'received',
+  matching: 'matching',
+  partially_matched: 'partially_matched',
+  ready_for_payment: 'ready_for_payment',
+  fulfilled: 'fulfilled',
+} as const;
+
 export type OrderSummaryResponseDtoPaymentStatus =
   (typeof OrderSummaryResponseDtoPaymentStatus)[keyof typeof OrderSummaryResponseDtoPaymentStatus];
 
@@ -61,6 +72,7 @@ export interface OrderSummaryResponseDto {
   id: number;
   number: string;
   processingStatus: OrderSummaryResponseDtoProcessingStatus;
+  processingStage: OrderSummaryResponseDtoProcessingStage;
   paymentStatus: OrderSummaryResponseDtoPaymentStatus;
   processedCount: number;
   totalCount: number;
@@ -143,6 +155,17 @@ export const OrderResponseDtoProcessingStatus = {
   cancelled: 'cancelled',
 } as const;
 
+export type OrderResponseDtoProcessingStage =
+  (typeof OrderResponseDtoProcessingStage)[keyof typeof OrderResponseDtoProcessingStage];
+
+export const OrderResponseDtoProcessingStage = {
+  received: 'received',
+  matching: 'matching',
+  partially_matched: 'partially_matched',
+  ready_for_payment: 'ready_for_payment',
+  fulfilled: 'fulfilled',
+} as const;
+
 export type OrderResponseDtoPaymentStatus =
   (typeof OrderResponseDtoPaymentStatus)[keyof typeof OrderResponseDtoPaymentStatus];
 
@@ -156,6 +179,7 @@ export interface OrderResponseDto {
   id: number;
   number: string;
   processingStatus: OrderResponseDtoProcessingStatus;
+  processingStage: OrderResponseDtoProcessingStage;
   paymentStatus: OrderResponseDtoPaymentStatus;
   processedCount: number;
   totalCount: number;
@@ -475,6 +499,7 @@ export type Order = OrderResponseDto;
 export type OrdersList = OrdersListResponseDto;
 export type OrderPaymentStatus = OrderSummaryResponseDtoPaymentStatus;
 export type OrderProcessingStatus = OrderSummaryResponseDtoProcessingStatus;
+export type OrderProcessingStage = OrderSummaryResponseDtoProcessingStage;
 
 export const authRegister = (body: RegisterDto) =>
   customFetch<void>('/auth/register', {

@@ -11,10 +11,12 @@ import type { AuthenticatedRequest } from '../http.types.js';
 export class SessionGuard implements CanActivate {
   constructor(private readonly authService: AuthService) {}
 
-  canActivate(context: ExecutionContext): boolean {
+  async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
     const token = request.cookies?.session;
-    const user = token ? this.authService.getUserBySession(token) : undefined;
+    const user = token
+      ? await this.authService.getUserBySession(token)
+      : undefined;
 
     if (!user) {
       throw new UnauthorizedException();

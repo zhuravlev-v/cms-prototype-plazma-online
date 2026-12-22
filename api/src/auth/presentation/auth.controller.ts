@@ -62,11 +62,11 @@ export class AuthController {
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'End the current session' })
   @ApiNoContentResponse({ description: 'Session ended' })
-  logout(
+  async logout(
     @Req() request: Request,
     @Res({ passthrough: true }) response: Response
-  ): void {
-    this.authService.logout(request.cookies?.[SESSION_COOKIE]);
+  ): Promise<void> {
+    await this.authService.logout(request.cookies?.[SESSION_COOKIE]);
     response.clearCookie(SESSION_COOKIE, this.cookieOptions());
   }
 

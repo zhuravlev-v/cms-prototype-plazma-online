@@ -30,7 +30,9 @@ export class OrdersController {
   @Get()
   @ApiOperation({ summary: 'Get orders for the current user' })
   @ApiOkResponse({ type: OrdersListResponseDto })
-  findAll(@Req() request: AuthenticatedRequest): OrdersListResponseDto {
+  findAll(
+    @Req() request: AuthenticatedRequest
+  ): Promise<OrdersListResponseDto> {
     return this.ordersService.findForUser(request.user.id);
   }
 
@@ -45,12 +47,12 @@ export class OrdersController {
     }
   })
   @ApiNotFoundResponse({ description: 'Order not found' })
-  getInvoice(
+  async getInvoice(
     @Param() params: OrderIdParamsDto,
     @Req() request: AuthenticatedRequest,
     @Res({ passthrough: true }) response: Response
-  ): Buffer {
-    const invoice = this.ordersService.getInvoiceForUser(
+  ): Promise<Buffer> {
+    const invoice = await this.ordersService.getInvoiceForUser(
       request.user.id,
       params.id
     );
@@ -71,7 +73,7 @@ export class OrdersController {
   findOne(
     @Param() params: OrderIdParamsDto,
     @Req() request: AuthenticatedRequest
-  ): OrderResponseDto {
+  ): Promise<OrderResponseDto> {
     return this.ordersService.findOneForUser(request.user.id, params.id);
   }
 }

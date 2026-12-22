@@ -26,12 +26,12 @@ export class AuthService {
 
   async register(dto: RegisterDto): Promise<string> {
     const email = this.normalizeEmail(dto.email);
-    if (this.usersRepository.findByEmail(email)) {
+    if (await this.usersRepository.findByEmail(email)) {
       throw new ConflictException('Email is already registered');
     }
 
     const { hash, salt } = await this.hashPassword(dto.password);
-    const user = this.usersRepository.create({
+    const user = await this.usersRepository.create({
       name: dto.name,
       email,
       inn: dto.inn,
@@ -47,7 +47,7 @@ export class AuthService {
   }
 
   async login(emailInput: string, password: string): Promise<string> {
-    const user = this.usersRepository.findByEmail(
+    const user = await this.usersRepository.findByEmail(
       this.normalizeEmail(emailInput)
     );
     if (
@@ -68,30 +68,25 @@ export class AuthService {
     return this.createSession(user.id);
   }
 
-  logout(token?: string): void {
+  async logout(token?: string): Promise<void> {
     if (token) {
-      this.sessionsRepository.delete(token);
+      await this.sessionsRepository.delete(token);
     }
   }
 
-  getUserBySession(token: string): User | undefined {
-    const session = this.sessionsRepository.findByToken(token);
+  async getUserBySession(token: string): Promise<User | undefined> {
+    const session = await this.sessionsRepository.findByToken(token);
     if (!session) {
       return undefined;
     }
 
-    if (session.expiresAt <= Date.now()) {
-      this.sessionsRepository.delete(token);
-      return undefined;
-    }
-
-    const user = this.usersRepository.findById(session.userId);
+    const user = await this.usersRepository.findById(session.userId);
     return user ? this.toPublicUser(user) : undefined;
   }
 
-  private createSession(userId: number): string {
+  private async createSession(userId: number): Promise<string> {
     const token = randomBytes(32).toString('hex');
-    this.sessionsRepository.save(token, {
+    await this.sessionsRepository.save(token, {
       userId,
       expiresAt:
         Date.now() + this.configService.getOrThrow<number>('SESSION_TTL_MS')

@@ -7,6 +7,7 @@ import { OrdersModule } from './orders/orders.module.js';
 import { HttpExceptionFilter } from './common/filters/http-exception.filter.js';
 import { RequestCorrelationInterceptor } from './common/interceptors/request-correlation.interceptor.js';
 import { validateEnvironment } from './config/configuration.js';
+import { DatabaseModule } from './database/database.module.js';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { validateEnvironment } from './config/configuration.js';
       envFilePath: ['.env', '../.env'],
       validate: validateEnvironment
     }),
+    DatabaseModule,
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 10 }]),
     AuthModule,
     OrdersModule

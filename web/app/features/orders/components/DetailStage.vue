@@ -6,7 +6,7 @@
   } from '~/shared/order-presentation';
 
   const props = defineProps<{
-    order: Pick<Order, 'processingStatus' | 'processedCount' | 'totalCount'>;
+    order: Pick<Order, 'processingStatus' | 'processingStage'>;
   }>();
 
   const currentStage = computed(() => getProcessingStage(props.order));

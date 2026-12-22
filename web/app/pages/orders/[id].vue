@@ -3,7 +3,6 @@
     useInvoiceDownload,
     useOrder,
   } from '~/features/orders/composables/useOrders';
-  import { applyDemoState } from '~/shared/order-presentation';
 
   definePageMeta({ middleware: 'auth' });
 
@@ -11,16 +10,11 @@
   const orderId = computed(() => Number(route.params.id));
   const orderQuery = useOrder(orderId);
   const invoiceMutation = useInvoiceDownload();
-  const demoState = ref('actual');
   const isLoading = computed(() => orderQuery.isPending.value);
   const hasError = computed(() => orderQuery.isError.value);
   const isInvoicePending = computed(() => invoiceMutation.isPending.value);
 
-  const order = computed(() =>
-    orderQuery.data.value
-      ? applyDemoState(orderQuery.data.value, demoState.value)
-      : undefined,
-  );
+  const order = computed(() => orderQuery.data.value);
 
   const matchedItems = computed(
     () => order.value?.items.filter((item) => item.status === 'matched') ?? [],
@@ -73,7 +67,7 @@
     </div>
 
     <template v-else-if="order">
-      <OrdersDetailHeader v-model="demoState" :order="order" />
+      <OrdersDetailHeader :order="order" />
 
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <OrdersDetailStage :order="order" />

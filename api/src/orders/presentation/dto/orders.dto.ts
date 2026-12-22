@@ -3,6 +3,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsInt, Min } from 'class-validator';
 import type {
   OrderPaymentStatus,
+  OrderProcessingStage,
   OrderProcessingStatus
 } from '../../domain/order.types.js';
 
@@ -126,6 +127,19 @@ export class OrderSummaryResponseDto {
     example: 'processing'
   })
   processingStatus!: OrderProcessingStatus;
+
+  @Expose()
+  @ApiProperty({
+    enum: [
+      'received',
+      'matching',
+      'partially_matched',
+      'ready_for_payment',
+      'fulfilled'
+    ],
+    example: 'partially_matched'
+  })
+  processingStage!: OrderProcessingStage;
 
   @Expose()
   @ApiProperty({ enum: ['unpaid', 'paid', 'refunded'], example: 'unpaid' })

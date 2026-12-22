@@ -13,8 +13,8 @@ import {
 export class OrdersService {
   constructor(private readonly ordersRepository: OrdersRepository) {}
 
-  findForUser(userId: number): OrdersListResponseDto {
-    const orders = this.ordersRepository.findByOwnerId(userId);
+  async findForUser(userId: number): Promise<OrdersListResponseDto> {
+    const orders = await this.ordersRepository.findByOwnerId(userId);
     return plainToInstance(
       OrdersListResponseDto,
       {
@@ -25,29 +25,38 @@ export class OrdersService {
     );
   }
 
-  findOneForUser(userId: number, orderId: number): OrderResponseDto {
+  async findOneForUser(
+    userId: number,
+    orderId: number
+  ): Promise<OrderResponseDto> {
     return plainToInstance(
       OrderResponseDto,
-      this.getOrderOrThrow(userId, orderId),
+      await this.getOrderOrThrow(userId, orderId),
       {
         excludeExtraneousValues: true
       }
     );
   }
 
-  getInvoiceForUser(
+  async getInvoiceForUser(
     userId: number,
     orderId: number
-  ): { filename: string; content: Buffer } {
-    const order = this.getOrderOrThrow(userId, orderId);
+  ): Promise<{ filename: string; content: Buffer }> {
+    const order = await this.getOrderOrThrow(userId, orderId);
     return {
       filename: order.invoice.filename,
       content: createInvoicePdf(order)
     };
   }
 
-  private getOrderOrThrow(userId: number, orderId: number): Order {
-    const order = this.ordersRepository.findByIdAndOwnerId(orderId, userId);
+  private async getOrderOrThrow(
+    userId: number,
+    orderId: number
+  ): Promise<Order> {
+    const order = await this.ordersRepository.findByIdAndOwnerId(
+      orderId,
+      userId
+    );
     if (!order) {
       throw new NotFoundException('Order not found');
     }

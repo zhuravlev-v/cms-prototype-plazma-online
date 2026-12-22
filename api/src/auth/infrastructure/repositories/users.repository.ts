@@ -1,35 +1,46 @@
-import { Injectable } from '@nestjs/common';
+import { ConflictException, Injectable } from '@nestjs/common';
+import { Prisma, type User } from '../../../generated/prisma/client.js';
+import { PrismaService } from '../../../database/prisma.service.js';
 import type { StoredUser } from '../../domain/auth.types.js';
+
+function toStoredUser(user: User): StoredUser {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    inn: user.inn,
+    kpp: user.kpp,
+    ...(user.address ? { address: user.address } : {}),
+    passwordHash: user.passwordHash,
+    passwordSalt: user.passwordSalt
+  };
+}
 
 @Injectable()
 export class UsersRepository {
-  private readonly users = new Map<number, StoredUser>();
-  private nextUserId = 2;
+  constructor(private readonly prisma: PrismaService) {}
 
-  constructor() {
-    this.users.set(1, {
-      id: 1,
-      name: 'user',
-      email: 'user@user.com',
-      inn: '0000000000',
-      kpp: '000000000',
-      passwordHash:
-        '094c93f877d81052cff60225842122d623064939719f3aa86b99400513bf52a67a9d6421c0e1a92b04763a7382880706a32046e9fcf05fbc595dd3c3ea9830e9',
-      passwordSalt: 'cms-prototype-seed-salt'
-    });
+  async findByEmail(email: string): Promise<StoredUser | undefined> {
+    const user = await this.prisma.user.findUnique({ where: { email } });
+    return user ? toStoredUser(user) : undefined;
   }
 
-  findByEmail(email: string): StoredUser | undefined {
-    return [...this.users.values()].find((user) => user.email === email);
+  async findById(id: number): Promise<StoredUser | undefined> {
+    const user = await this.prisma.user.findUnique({ where: { id } });
+    return user ? toStoredUser(user) : undefined;
   }
 
-  findById(id: number): StoredUser | undefined {
-    return this.users.get(id);
-  }
-
-  create(user: Omit<StoredUser, 'id'>): StoredUser {
-    const createdUser = { ...user, id: this.nextUserId++ };
-    this.users.set(createdUser.id, createdUser);
-    return createdUser;
+  async create(user: Omit<StoredUser, 'id'>): Promise<StoredUser> {
+    try {
+      return toStoredUser(await this.prisma.user.create({ data: user }));
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Email is already registered');
+      }
+      throw error;
+    }
   }
 }

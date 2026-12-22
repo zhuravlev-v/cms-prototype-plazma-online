@@ -2,6 +2,13 @@ export type OrderItemStatus = 'matched' | 'pending';
 
 export type OrderProcessingStatus = 'processing' | 'completed' | 'cancelled';
 
+export type OrderProcessingStage =
+  | 'received'
+  | 'matching'
+  | 'partially_matched'
+  | 'ready_for_payment'
+  | 'fulfilled';
+
 export type OrderPaymentStatus = 'unpaid' | 'paid' | 'refunded';
 
 export interface OrderItem {
@@ -39,6 +46,7 @@ export interface Order {
   number: string;
   ownerId: number;
   processingStatus: OrderProcessingStatus;
+  processingStage: OrderProcessingStage;
   paymentStatus: OrderPaymentStatus;
   processedCount: number;
   totalCount: number;

@@ -2,7 +2,6 @@
   import type { OrderSummary } from '@cms-prototype/api-client';
 
   defineProps<{ order: OrderSummary }>();
-  const demoState = defineModel<string>({ default: 'actual' });
 </script>
 
 <template>
@@ -18,6 +17,5 @@
         {{ order.processedCount }} из {{ order.totalCount }} позиций обработано
       </p>
     </div>
-    <OrdersDemoStateSwitcher v-model="demoState" />
   </div>
 </template>
