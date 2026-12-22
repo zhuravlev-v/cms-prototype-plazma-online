@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const rootEnvPath = resolve(import.meta.dirname, '../.env');
@@ -6,9 +6,23 @@ if (existsSync(rootEnvPath)) {
   process.loadEnvFile(rootEnvPath);
 }
 
+const featuresDir = resolve(import.meta.dirname, 'app/features');
+const featureComponents = readdirSync(featuresDir, { withFileTypes: true })
+  .filter(entry => entry.isDirectory())
+  .map(({ name }) => ({
+    path: `~/features/${name}/components`,
+    prefix: name.charAt(0).toUpperCase() + name.slice(1),
+    pathPrefix: false,
+  }));
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
+
+  components: [
+    '~/components',
+    ...featureComponents,
+  ],
 
   ssr: false,
 

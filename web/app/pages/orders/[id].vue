@@ -88,14 +88,17 @@
             <h1 class="text-3xl font-semibold tracking-tight text-highlighted">
               Заявка №{{ order.number }}
             </h1>
-            <StatusBadge type="processing" :status="order.processingStatus" />
+            <OrdersStatusBadge
+              type="processing"
+              :status="order.processingStatus"
+            />
           </div>
           <p class="mt-2 text-muted">
             {{ order.processedCount }} из {{ order.totalCount }} позиций
             обработано
           </p>
         </div>
-        <DemoStateSwitcher v-model="demoState" />
+        <OrdersDemoStateSwitcher v-model="demoState" />
       </div>
 
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
@@ -169,7 +172,7 @@
               <h2 class="text-lg font-semibold text-highlighted">Оплата</h2>
               <p class="mt-1 text-sm text-muted">Статус оплаты заявки</p>
             </div>
-            <StatusBadge type="payment" :status="order.paymentStatus" />
+            <OrdersStatusBadge type="payment" :status="order.paymentStatus" />
           </div>
           <div class="mt-6 rounded-xl bg-muted p-4">
             <p class="text-sm text-muted">Промежуточный итог</p>
