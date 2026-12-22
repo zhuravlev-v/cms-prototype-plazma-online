@@ -1,6 +1,11 @@
 <script setup lang="ts">
   const route = useRoute();
   const isAuthPage = computed(() => route.path === '/auth');
+  const colorMode = useColorMode();
+
+  const toggleColorMode = () => {
+    colorMode.preference = colorMode.value === 'dark' ? 'light' : 'dark';
+  };
 </script>
 
 <template>
@@ -16,5 +21,14 @@
     >
       <slot />
     </main>
+
+    <UButton
+      class="fixed bottom-5 right-5 z-50 rounded-full shadow-lg"
+      :icon="colorMode.value === 'dark' ? 'i-lucide-sun' : 'i-lucide-moon'"
+      :aria-label="colorMode.value === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'"
+      color="neutral"
+      size="lg"
+      @click="toggleColorMode"
+    />
   </div>
 </template>
