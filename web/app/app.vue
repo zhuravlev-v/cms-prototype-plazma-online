@@ -1,31 +1,38 @@
 <script setup lang="ts">
-import {
-  useAuthActions,
-  useCurrentUser,
-} from '~/features/auth/composables/useAuth';
+  import {
+    useAuthActions,
+    useCurrentUser,
+  } from '~/features/auth/composables/useAuth';
 
-useHead({
-  meta: [{ name: 'viewport', content: 'width=device-width, initial-scale=1' }],
-  link: [{ rel: 'icon', href: '/favicon.ico' }],
-  htmlAttrs: { lang: 'ru' },
-});
+  useHead({
+    meta: [
+      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+    ],
+    link: [{ rel: 'icon', href: '/favicon.ico' }],
+    htmlAttrs: { lang: 'ru' },
+  });
 
-const title = 'Кабинет покупателя';
-const description = 'Отслеживание заявок, подбор товаров и учебные счета.';
-const route = useRoute();
-const userQuery = useCurrentUser();
-const { logoutMutation } = useAuthActions();
+  const title = 'Кабинет покупателя';
+  const description = 'Отслеживание заявок, подбор товаров и учебные счета.';
+  const route = useRoute();
+  const userQuery = useCurrentUser();
+  const { logoutMutation } = useAuthActions();
 
-useSeoMeta({ title, description, ogTitle: title, ogDescription: description });
+  useSeoMeta({
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
+  });
 
-const isAuthPage = computed(() => route.path === '/auth');
-const userName = computed(() => userQuery.data.value?.name ?? 'Покупатель');
-const isLogoutPending = computed(() => logoutMutation.isPending.value);
+  const isAuthPage = computed(() => route.path === '/auth');
+  const userName = computed(() => userQuery.data.value?.name ?? 'Покупатель');
+  const isLogoutPending = computed(() => logoutMutation.isPending.value);
 
-async function logout() {
-  await logoutMutation.mutateAsync();
-  await navigateTo('/auth');
-}
+  async function logout() {
+    await logoutMutation.mutateAsync();
+    await navigateTo('/auth');
+  }
 </script>
 
 <template>

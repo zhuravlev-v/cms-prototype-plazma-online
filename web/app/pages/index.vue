@@ -1,5 +1,5 @@
 <script setup lang="ts">
-await navigateTo('/orders');
+  await navigateTo('/orders');
 </script>
 
 <template>

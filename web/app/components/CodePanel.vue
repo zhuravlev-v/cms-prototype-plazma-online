@@ -1,110 +1,110 @@
 <script setup lang="ts">
-const KEYWORD = 'text-(--code-keyword)';
-const FUNCTION = 'text-(--code-function)';
-const ATTRIBUTE = 'text-(--code-attribute)';
-const STRING = 'text-(--code-string)';
+  const KEYWORD = 'text-(--code-keyword)';
+  const FUNCTION = 'text-(--code-function)';
+  const ATTRIBUTE = 'text-(--code-attribute)';
+  const STRING = 'text-(--code-string)';
 
-const appConfig = useAppConfig();
+  const appConfig = useAppConfig();
 
-const files = [
-  {
-    label: 'app.config.ts',
-    value: 'config',
-    slot: 'config' as const,
-    tag: 'TS',
-    tagColor: 'var(--file-typescript)',
-  },
-  {
-    label: 'index.vue',
-    value: 'page',
-    slot: 'page' as const,
-    tag: 'V',
-    tagColor: 'var(--file-vue)',
-  },
-];
+  const files = [
+    {
+      label: 'app.config.ts',
+      value: 'config',
+      slot: 'config' as const,
+      tag: 'TS',
+      tagColor: 'var(--file-typescript)',
+    },
+    {
+      label: 'index.vue',
+      value: 'page',
+      slot: 'page' as const,
+      tag: 'V',
+      tagColor: 'var(--file-vue)',
+    },
+  ];
 
-const snippets = computed(() => ({
-  config: [
-    {
-      tokens: [
-        { text: 'export default', class: KEYWORD },
-        { text: ' ' },
-        { text: 'defineAppConfig', class: FUNCTION },
-        { text: '({' },
-      ],
-    },
-    { tokens: [{ text: '  ui: {' }] },
-    { tokens: [{ text: '    colors: {' }] },
-    {
-      tokens: [
-        { text: '      primary: ' },
-        { text: `'${appConfig.ui.colors.primary}'`, class: 'text-primary' },
-        { text: ',' },
-      ],
-      highlight: true,
-    },
-    {
-      tokens: [
-        { text: '      neutral: ' },
-        { text: `'${appConfig.ui.colors.neutral}'`, class: STRING },
-      ],
-    },
-    { tokens: [{ text: '    }' }] },
-    { tokens: [{ text: '  }' }] },
-    { tokens: [{ text: '})' }] },
-  ],
-  page: [
-    {
-      tokens: [
-        { text: '<' },
-        { text: 'template', class: KEYWORD },
-        { text: '>' },
-      ],
-    },
-    { tokens: [{ text: '  <' }, { text: 'UButton', class: FUNCTION }] },
-    {
-      tokens: [
-        { text: '    ' },
-        { text: 'label', class: ATTRIBUTE },
-        { text: '=' },
-        { text: '"Get started"', class: STRING },
-      ],
-    },
-    {
-      tokens: [
-        { text: '    ' },
-        { text: 'color', class: ATTRIBUTE },
-        { text: '=' },
-        { text: '"primary"', class: 'text-primary' },
-      ],
-      highlight: true,
-    },
-    {
-      tokens: [
-        { text: '    ' },
-        { text: 'trailing-icon', class: ATTRIBUTE },
-        { text: '=' },
-        { text: '"i-lucide-arrow-right"', class: STRING },
-      ],
-    },
-    {
-      tokens: [
-        { text: '    ' },
-        { text: 'size', class: ATTRIBUTE },
-        { text: '=' },
-        { text: '"xl"', class: STRING },
-      ],
-    },
-    { tokens: [{ text: '  />' }] },
-    {
-      tokens: [
-        { text: '</' },
-        { text: 'template', class: KEYWORD },
-        { text: '>' },
-      ],
-    },
-  ],
-}));
+  const snippets = computed(() => ({
+    config: [
+      {
+        tokens: [
+          { text: 'export default', class: KEYWORD },
+          { text: ' ' },
+          { text: 'defineAppConfig', class: FUNCTION },
+          { text: '({' },
+        ],
+      },
+      { tokens: [{ text: '  ui: {' }] },
+      { tokens: [{ text: '    colors: {' }] },
+      {
+        tokens: [
+          { text: '      primary: ' },
+          { text: `'${appConfig.ui.colors.primary}'`, class: 'text-primary' },
+          { text: ',' },
+        ],
+        highlight: true,
+      },
+      {
+        tokens: [
+          { text: '      neutral: ' },
+          { text: `'${appConfig.ui.colors.neutral}'`, class: STRING },
+        ],
+      },
+      { tokens: [{ text: '    }' }] },
+      { tokens: [{ text: '  }' }] },
+      { tokens: [{ text: '})' }] },
+    ],
+    page: [
+      {
+        tokens: [
+          { text: '<' },
+          { text: 'template', class: KEYWORD },
+          { text: '>' },
+        ],
+      },
+      { tokens: [{ text: '  <' }, { text: 'UButton', class: FUNCTION }] },
+      {
+        tokens: [
+          { text: '    ' },
+          { text: 'label', class: ATTRIBUTE },
+          { text: '=' },
+          { text: '"Get started"', class: STRING },
+        ],
+      },
+      {
+        tokens: [
+          { text: '    ' },
+          { text: 'color', class: ATTRIBUTE },
+          { text: '=' },
+          { text: '"primary"', class: 'text-primary' },
+        ],
+        highlight: true,
+      },
+      {
+        tokens: [
+          { text: '    ' },
+          { text: 'trailing-icon', class: ATTRIBUTE },
+          { text: '=' },
+          { text: '"i-lucide-arrow-right"', class: STRING },
+        ],
+      },
+      {
+        tokens: [
+          { text: '    ' },
+          { text: 'size', class: ATTRIBUTE },
+          { text: '=' },
+          { text: '"xl"', class: STRING },
+        ],
+      },
+      { tokens: [{ text: '  />' }] },
+      {
+        tokens: [
+          { text: '</' },
+          { text: 'template', class: KEYWORD },
+          { text: '>' },
+        ],
+      },
+    ],
+  }));
 </script>
 
 <template>

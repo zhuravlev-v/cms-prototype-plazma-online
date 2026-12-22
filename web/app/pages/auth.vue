@@ -1,73 +1,73 @@
 <script setup lang="ts">
-import type {
-  ApiError,
-  LoginDto,
-  RegisterDto,
-} from '@cms-prototype/api-client';
-import {
-  useAuthActions,
-  useCurrentUser,
-} from '~/features/auth/composables/useAuth';
+  import type {
+    ApiError,
+    LoginDto,
+    RegisterDto,
+  } from '@cms-prototype/api-client';
+  import {
+    useAuthActions,
+    useCurrentUser,
+  } from '~/features/auth/composables/useAuth';
 
-const userQuery = useCurrentUser();
-const { loginMutation, registerMutation } = useAuthActions();
-const mode = ref<'login' | 'register'>('login');
-const errorMessage = ref('');
+  const userQuery = useCurrentUser();
+  const { loginMutation, registerMutation } = useAuthActions();
+  const mode = ref<'login' | 'register'>('login');
+  const errorMessage = ref('');
 
-const loginForm = reactive<LoginDto>({
-  email: 'demo@example.com',
-  password: 'demo1234',
-});
+  const loginForm = reactive<LoginDto>({
+    email: 'demo@example.com',
+    password: 'demo1234',
+  });
 
-const registerForm = reactive<RegisterDto>({
-  name: '',
-  email: '',
-  inn: '',
-  kpp: '',
-  address: '',
-  password: '',
-});
+  const registerForm = reactive<RegisterDto>({
+    name: '',
+    email: '',
+    inn: '',
+    kpp: '',
+    address: '',
+    password: '',
+  });
 
-const isPending = computed(
-  () => loginMutation.isPending.value || registerMutation.isPending.value,
-);
+  const isPending = computed(
+    () => loginMutation.isPending.value || registerMutation.isPending.value,
+  );
 
-function getErrorMessage(error: unknown) {
-  if (error && typeof error === 'object' && 'message' in error) {
-    return String((error as ApiError).message);
+  function getErrorMessage(error: unknown) {
+    if (error && typeof error === 'object' && 'message' in error) {
+      return String((error as ApiError).message);
+    }
+    return 'Не удалось выполнить запрос. Попробуйте ещё раз.';
   }
-  return 'Не удалось выполнить запрос. Попробуйте ещё раз.';
-}
 
-async function submitLogin() {
-  errorMessage.value = '';
-  try {
-    await loginMutation.mutateAsync({ ...loginForm });
-    await userQuery.refetch();
-    await navigateTo('/orders');
-  } catch (error) {
-    errorMessage.value = getErrorMessage(error);
+  async function submitLogin() {
+    errorMessage.value = '';
+    try {
+      await loginMutation.mutateAsync({ ...loginForm });
+      await userQuery.refetch();
+      await navigateTo('/orders');
+    } catch (error) {
+      errorMessage.value = getErrorMessage(error);
+    }
   }
-}
 
-async function submitRegister() {
-  errorMessage.value = '';
-  try {
-    await registerMutation.mutateAsync({ ...registerForm });
-    await userQuery.refetch();
-    await navigateTo('/orders');
-  } catch (error) {
-    errorMessage.value = getErrorMessage(error);
+  async function submitRegister() {
+    errorMessage.value = '';
+    try {
+      await registerMutation.mutateAsync({ ...registerForm });
+      await userQuery.refetch();
+      await navigateTo('/orders');
+    } catch (error) {
+      errorMessage.value = getErrorMessage(error);
+    }
   }
-}
 
-watch(
-  () => userQuery.data.value,
-  (user) => {
-    if (user) navigateTo('/orders');
-  },
-  { immediate: true },
-);
+  watch(
+    () => userQuery.data.value,
+    (user) => {
+      if (user) navigateTo('/orders');
+    },
+    { immediate: true },
+  );
 </script>
 
 <template>

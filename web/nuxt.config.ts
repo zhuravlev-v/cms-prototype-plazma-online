@@ -11,21 +11,9 @@ export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
 
   ssr: false,
-  
+
   devtools: {
     enabled: true,
-  },
-
-
-  vite: {
-    envDir: '..',
-    server: {
-      cors: true,
-    },
-  },
-
-  devServer: {
-    port: Number(process.env.WEB_PORT ?? 3000),
   },
 
   css: ['~/assets/css/main.css'],
@@ -40,7 +28,18 @@ export default defineNuxtConfig({
     },
   },
 
+  devServer: {
+    port: Number(process.env.WEB_PORT ?? 3000),
+  },
+
   compatibilityDate: '2026-06-30',
+
+  vite: {
+    envDir: '..',
+    server: {
+      cors: true,
+    },
+  },
 
   eslint: {
     config: {

@@ -7,9 +7,8 @@
     "dev": "nuxt dev",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "style:check": "prettier --check . && eslint .",
+    "style:fix": "prettier --write . && eslint . --fix",
     "typecheck": "nuxt typecheck"
   },
   "dependencies": {

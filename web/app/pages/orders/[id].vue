@@ -1,62 +1,61 @@
 <script setup lang="ts">
-import {
-  useInvoiceDownload,
-  useOrder,
-} from '~/features/orders/composables/useOrders';
-import { formatCount, formatMoney } from '~/shared/format';
-import {
-  getProcessingStage,
-  applyDemoState,
-  processingStages,
-} from '~/shared/order-presentation';
-import { processingStatusLabels } from '~/shared/status';
+  import {
+    useInvoiceDownload,
+    useOrder,
+  } from '~/features/orders/composables/useOrders';
+  import { formatCount, formatMoney } from '~/shared/format';
+  import {
+    getProcessingStage,
+    applyDemoState,
+    processingStages,
+  } from '~/shared/order-presentation';
 
-definePageMeta({ middleware: 'auth' });
+  definePageMeta({ middleware: 'auth' });
 
-const route = useRoute();
-const orderId = computed(() => Number(route.params.id));
-const orderQuery = useOrder(orderId);
-const invoiceMutation = useInvoiceDownload();
-const demoState = ref('actual');
-const isLoading = computed(() => orderQuery.isPending.value);
-const hasError = computed(() => orderQuery.isError.value);
-const isInvoicePending = computed(() => invoiceMutation.isPending.value);
+  const route = useRoute();
+  const orderId = computed(() => Number(route.params.id));
+  const orderQuery = useOrder(orderId);
+  const invoiceMutation = useInvoiceDownload();
+  const demoState = ref('actual');
+  const isLoading = computed(() => orderQuery.isPending.value);
+  const hasError = computed(() => orderQuery.isError.value);
+  const isInvoicePending = computed(() => invoiceMutation.isPending.value);
 
-const order = computed(() =>
-  orderQuery.data.value
-    ? applyDemoState(orderQuery.data.value, demoState.value)
-    : undefined,
-);
+  const order = computed(() =>
+    orderQuery.data.value
+      ? applyDemoState(orderQuery.data.value, demoState.value)
+      : undefined,
+  );
 
-const matchedItems = computed(
-  () => order.value?.items.filter((item) => item.status === 'matched') ?? [],
-);
-const pendingItems = computed(
-  () => order.value?.items.filter((item) => item.status === 'pending') ?? [],
-);
-const subtotalKopecks = computed(() =>
-  matchedItems.value.reduce(
-    (total, item) => total + (item.lineTotalKopecks ?? 0),
-    0,
-  ),
-);
-const currentStage = computed(() =>
-  order.value ? getProcessingStage(order.value) : -1,
-);
+  const matchedItems = computed(
+    () => order.value?.items.filter((item) => item.status === 'matched') ?? [],
+  );
+  const pendingItems = computed(
+    () => order.value?.items.filter((item) => item.status === 'pending') ?? [],
+  );
+  const subtotalKopecks = computed(() =>
+    matchedItems.value.reduce(
+      (total, item) => total + (item.lineTotalKopecks ?? 0),
+      0,
+    ),
+  );
+  const currentStage = computed(() =>
+    order.value ? getProcessingStage(order.value) : -1,
+  );
 
-async function downloadInvoice() {
-  if (!order.value) return;
+  async function downloadInvoice() {
+    if (!order.value) return;
 
-  const blob = await invoiceMutation.mutateAsync(order.value.id);
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = order.value.invoice.filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
+    const blob = await invoiceMutation.mutateAsync(order.value.id);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = order.value.invoice.filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  }
 </script>
 
 <template>
@@ -114,8 +113,9 @@ async function downloadInvoice() {
               v-if="order.processingStatus === 'cancelled'"
               color="error"
               variant="subtle"
-              >Заявка отменена</UBadge
             >
+              Заявка отменена
+            </UBadge>
           </div>
 
           <div class="mt-8 grid gap-4 sm:grid-cols-5">
@@ -241,9 +241,9 @@ async function downloadInvoice() {
               подтверждённой ценой
             </p>
           </div>
-          <UBadge color="success" variant="subtle">{{
-            formatMoney(subtotalKopecks, order.currency)
-          }}</UBadge>
+          <UBadge color="success" variant="subtle">
+            {{ formatMoney(subtotalKopecks, order.currency) }}
+          </UBadge>
         </div>
 
         <div v-if="matchedItems.length" class="mt-5 overflow-x-auto">
@@ -329,9 +329,9 @@ async function downloadInvoice() {
                   {{ formatCount(item.quantity, item.unit) }}
                 </td>
                 <td class="px-3 py-4">
-                  <UBadge color="warning" variant="subtle"
-                    >Ожидает подбора</UBadge
-                  >
+                  <UBadge color="warning" variant="subtle">
+                    Ожидает подбора
+                  </UBadge>
                 </td>
               </tr>
             </tbody>
@@ -359,7 +359,9 @@ async function downloadInvoice() {
             <p class="mt-2 text-sm text-muted">
               {{ order.invoice.number }} · {{ order.invoice.filename }}
             </p>
-            <p class="mt-1 text-xs text-dimmed">{{ order.invoice.note }}</p>
+            <p class="mt-1 text-xs text-dimmed">
+              {{ order.invoice.note }}
+            </p>
           </div>
           <UButton
             label="Скачать PDF"

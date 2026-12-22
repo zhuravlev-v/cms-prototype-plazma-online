@@ -1,20 +1,20 @@
 <script setup lang="ts">
-import { useOrders } from '~/features/orders/composables/useOrders';
-import { formatMoney } from '~/shared/format';
-import {
-  paymentStatusColor,
-  paymentStatusLabels,
-  processingStatusColor,
-  processingStatusLabels,
-} from '~/shared/status';
+  import { useOrders } from '~/features/orders/composables/useOrders';
+  import { formatMoney } from '~/shared/format';
+  import {
+    paymentStatusColor,
+    paymentStatusLabels,
+    processingStatusColor,
+    processingStatusLabels,
+  } from '~/shared/status';
 
-definePageMeta({ middleware: 'auth' });
+  definePageMeta({ middleware: 'auth' });
 
-const ordersQuery = useOrders();
-const isLoading = computed(() => ordersQuery.isPending.value);
-const hasError = computed(() => ordersQuery.isError.value);
-const orders = computed(() => ordersQuery.data.value?.items ?? []);
-const total = computed(() => ordersQuery.data.value?.total ?? 0);
+  const ordersQuery = useOrders();
+  const isLoading = computed(() => ordersQuery.isPending.value);
+  const hasError = computed(() => ordersQuery.isError.value);
+  const orders = computed(() => ordersQuery.data.value?.items ?? []);
+  const total = computed(() => ordersQuery.data.value?.total ?? 0);
 </script>
 
 <template>

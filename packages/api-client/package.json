@@ -4,10 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "generate": "orval --config orval.config.ts"
+    "generate": "orval --config orval.config.ts",
+    "style:check": "prettier --check . && oxlint --type-aware src/",
+    "style:fix": "prettier --write . && oxlint --type-aware --fix src/"
   },
   "devDependencies": {
     "orval": "^8.54.0",
+    "oxlint": "^1.58.0",
+    "oxlint-tsgolint": "^7.0.2001",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3"
   },
   "exports": {
