@@ -3,7 +3,7 @@ services:
     name: plazma-online-demo-api
     runtime: node
     plan: free
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter api build
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter api build
     startCommand: pnpm --filter api start:prod
     envVars:
       - key: NODE_ENV
@@ -18,7 +18,7 @@ services:
   - type: web
     name: plazma-online-demo-web
     runtime: static
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter web build
+    buildCommand: pnpm install --frozen-lockfile && pnpm --filter web build
     staticPublishPath: web/.output/public
     envVars:
       - key: VITE_WEB_API_BASE_URL
