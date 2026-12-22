@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: plazma-online-demo-api
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter api build
+    startCommand: pnpm --filter api start:prod
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: API_PORT
+        value: '10000'
+      - key: API_SESSION_TTL_MS
+        value: '604800000'
+      - key: WEB_ORIGIN
+        sync: false
+
+  - type: web
+    name: plazma-online-demo-web
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter web build
+    staticPublishPath: web/.output/public
+    envVars:
+      - key: VITE_WEB_API_BASE_URL
+        sync: false
