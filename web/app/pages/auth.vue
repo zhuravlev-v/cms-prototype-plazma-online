@@ -1,5 +1,9 @@
 <script setup lang="ts">
-  import type { ApiError, LoginDto, RegisterDto } from '@cms-prototype/api-client';
+  import type {
+    ApiError,
+    LoginDto,
+    RegisterDto,
+  } from '@cms-prototype/api-client';
   import {
     useAuthActions,
     useCurrentUser,
@@ -74,11 +78,7 @@
         :loading="isPending"
         @submit="submitLogin"
       />
-      <AuthRegisterForm
-        v-else
-        :loading="isPending"
-        @submit="submitRegister"
-      />
+      <AuthRegisterForm v-else :loading="isPending" @submit="submitRegister" />
     </AuthCard>
   </div>
 </template>

@@ -19,6 +19,7 @@ export function getProcessingStage(
   return 3;
 }
 
+// TODO: delete
 export function applyDemoState(order: Order, state: string): Order {
   if (state === 'actual') return order;
 

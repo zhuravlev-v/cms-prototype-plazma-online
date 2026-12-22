@@ -23,7 +23,6 @@ export interface OrderPayer {
   kpp: string;
   address: string;
   email: string;
-  isFictional: boolean;
   note: string;
 }
 

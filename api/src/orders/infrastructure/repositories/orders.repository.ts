@@ -24,8 +24,7 @@ export class OrdersRepository {
           kpp: '000000000',
           address: 'Учебный адрес, дом 0',
           email: 'buyer@example.com',
-          isFictional: true,
-          note: 'Вымышленные учебные реквизиты. Не для реальных платежей.'
+          note: ''
         },
         invoice: {
           number: 'DEMO-853933',

@@ -17,7 +17,9 @@
 <template>
   <form class="space-y-4" @submit.prevent="emit('submit', { ...form })">
     <label class="block space-y-1.5">
-      <span class="text-sm font-medium text-highlighted">Название организации</span>
+      <span class="text-sm font-medium text-highlighted"
+        >Название организации</span
+      >
       <UInput
         v-model="form.name"
         autocomplete="organization"

@@ -32,7 +32,8 @@
           </UBadge>
         </div>
         <p class="mt-2 text-sm text-muted">
-          Обработано {{ order.processedCount }} из {{ order.totalCount }} позиций
+          Обработано {{ order.processedCount }} из
+          {{ order.totalCount }} позиций
         </p>
       </div>
 

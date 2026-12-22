@@ -39,12 +39,6 @@
       title="Демо-доступ"
       description="user@user.com / user123"
     />
-    <UButton
-      type="submit"
-      label="Войти"
-      block
-      size="lg"
-      :loading="loading"
-    />
+    <UButton type="submit" label="Войти" block size="lg" :loading="loading" />
   </form>
 </template>

@@ -36,10 +36,6 @@ export class OrderPayerResponseDto {
   email!: string;
 
   @Expose()
-  @ApiProperty({ example: true })
-  isFictional!: boolean;
-
-  @Expose()
   @ApiProperty({
     example: 'Вымышленные учебные реквизиты. Не для реальных платежей.'
   })

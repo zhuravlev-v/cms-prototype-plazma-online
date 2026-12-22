@@ -8,7 +8,7 @@ if (existsSync(rootEnvPath)) {
 
 const featuresDir = resolve(import.meta.dirname, 'app/features');
 const featureComponents = readdirSync(featuresDir, { withFileTypes: true })
-  .filter(entry => entry.isDirectory())
+  .filter((entry) => entry.isDirectory())
   .map(({ name }) => ({
     path: `~/features/${name}/components`,
     prefix: name.charAt(0).toUpperCase() + name.slice(1),
@@ -19,10 +19,7 @@ const featureComponents = readdirSync(featuresDir, { withFileTypes: true })
 export default defineNuxtConfig({
   modules: ['@nuxt/eslint', '@nuxt/ui'],
 
-  components: [
-    '~/components',
-    ...featureComponents,
-  ],
+  components: ['~/components', ...featureComponents],
 
   ssr: false,
 

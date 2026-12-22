@@ -24,9 +24,7 @@
         <h1 class="mt-1 text-3xl font-semibold tracking-tight text-highlighted">
           Мои заявки
         </h1>
-        <p class="mt-2 text-muted">
-          Здесь отображаются доступные вам заявки.
-        </p>
+        <p class="mt-2 text-muted">Здесь отображаются доступные вам заявки.</p>
       </div>
       <UBadge v-if="orders.length" color="neutral" variant="subtle" size="lg">
         {{ total }} {{ total === 1 ? 'заявка' : 'заявок' }}
