@@ -45,7 +45,7 @@ export class OrdersService {
   async getInvoiceForUser(
     userId: number,
     orderId: number
-  ): Promise<{ filename: string; content: Buffer }> {
+  ): Promise<{ filename: string; contentType: string; content: Buffer }> {
     const order = await this.getOrderOrThrow(userId, orderId);
     if (!order.invoice.isAvailable) {
       throw new ConflictException('Счёт пока недоступен для этой заявки');
@@ -53,6 +53,7 @@ export class OrdersService {
 
     return {
       filename: order.invoice.filename,
+      contentType: 'application/pdf',
       content: await createInvoicePdf(order)
     };
   }
