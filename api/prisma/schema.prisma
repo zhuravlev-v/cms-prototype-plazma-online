@@ -51,6 +51,10 @@ enum OrderPaymentStatus {
   refunded
 }
 
+enum OrderCurrency {
+  RUB
+}
+
 model Order {
   id               Int                   @id @default(autoincrement())
   number           String                @unique
@@ -58,12 +62,14 @@ model Order {
   processingStatus OrderProcessingStatus @default(processing)
   processingStage  OrderProcessingStage  @default(received)
   paymentStatus    OrderPaymentStatus    @default(unpaid)
-  currency         String                @default("RUB")
+  currency         OrderCurrency         @default(RUB)
   payerName        String
   payerInn         String
   payerKpp         String
   payerAddress     String
   payerEmail       String
+  createdAt        DateTime              @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime              @default(now()) @updatedAt @db.Timestamptz(3)
   owner            User                  @relation(fields: [ownerId], references: [id], onDelete: Restrict)
   items            OrderItem[]
 
